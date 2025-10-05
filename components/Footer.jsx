@@ -164,6 +164,7 @@ export default function Footer() {
         <div>
           <h4 className="mb-3 text-brand-950 font-bold">شبکه‌های اجتماعی</h4>
           <div className="flex items-center gap-4">
+            {/* Telegram */}
             <a
               href="https://t.me/"
               aria-label="Telegram"
@@ -197,6 +198,8 @@ export default function Footer() {
                 />
               </svg>
             </a>
+
+            {/* Instagram */}
             <a
               href="https://instagram.com/"
               aria-label="Instagram"
@@ -231,6 +234,28 @@ export default function Footer() {
                   strokeWidth="2"
                 />
                 <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+              </svg>
+            </a>
+
+            {/* LinkedIn */}
+            <a
+              href="https://linkedin.com/"
+              aria-label="LinkedIn"
+              className="nav-link !p-2 rounded-full cursor-pointer
+              transition-all duration-200
+              hover:bg-[#0a66c2] hover:text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+                className="translate-x-[0.5px] translate-y-[-1.5px]"
+              >
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.849-3.036-1.851 0-2.134 1.445-2.134 2.939v5.666H9.356V9h3.554v1.561h.049c.495-.9 1.702-1.849 3.504-1.849 3.746 0 4.984 2.468 4.984 5.676v6.064ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM6.814 20.452H3.861V9h2.953v11.452Z" />
               </svg>
             </a>
           </div>
