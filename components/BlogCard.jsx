@@ -49,6 +49,7 @@ export default function BlogCard({ slug, title, summary, date, image }) {
           >
             {title}
           </Link>
+
           {formattedDate && (
             <span className="text-sm text-brand-900/50 whitespace-nowrap">
               {formattedDate}

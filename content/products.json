@@ -1,16 +1,18 @@
 [
     {
         "id": 1,
-        "slug": "light-composite-A",
+        "slug": "light-composite-a",
         "title": "کامپوزیت سبک سری A",
-        "summary": "وزن کم، استحکام بالا؛ مناسب سازه‌های سبک",
-        "price": 1200000
+        "explanation": "وزن کم، استحکام بالا؛ مناسب سازه‌های سبک",
+        "price": 1200000,
+        "image": "/images/products/light-composite-a.jpg"
     },
     {
         "id": 2,
-        "slug": "anticorrosion-coat-X",
+        "slug": "anticorrosion-coat-x",
         "title": "پوشش ضدخوردگی X",
-        "summary": "محافظت طولانی‌مدت در محیط‌های خورنده",
-        "price": 5000000
+        "explanation": "محافظت طولانی‌مدت در محیط‌های خورنده",
+        "price": 5000000,
+        "image": "/images/products/anticorrosion-coat-x.jpg"
     }
 ]

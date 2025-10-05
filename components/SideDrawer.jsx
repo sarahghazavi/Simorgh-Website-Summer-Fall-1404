@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/", label: "خانه" },
-  { href: "/products", label: "محصولات و خدمات" },
+  { href: "/products", label: "محصولات" },
   { href: "/blogs", label: "مقالات و پژوهش‌ها" },
   { href: "/terms", label: "قوانین و شرایط" },
   { href: "/about", label: "درباره ما" },

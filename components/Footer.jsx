@@ -51,7 +51,7 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/products" className="footer-link">
-                محصولات و خدمات
+                محصولات
               </Link>
             </li>
             <li>

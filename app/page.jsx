@@ -1,6 +1,8 @@
 import Link from "next/link";
 import blogs from "@/content/blogs.json";
 import BlogCard from "@components/BlogCard";
+import products from "@/content/products.json";
+import ProductCard from "@components/ProductCard";
 
 export const metadata = {
   title: "توسعه مواد پیشرفته سیمرغ | خانه",
@@ -95,6 +97,29 @@ export default function Home() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="mt-12">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-brand-950">محصولات</h2>
+          <Link href="/products" className="nav-link rounded-full">
+            همه محصولات
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {products.slice(0, 3).map((p) => (
+            <ProductCard
+              key={p.slug}
+              slug={p.slug}
+              title={p.title}
+              explanation={p.explanation}
+              price={p.price}
+              image={p.image}
+            />
+          ))}
         </div>
       </section>
 
