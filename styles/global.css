@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-fa: "Vazirmatn", sans-serif;
+  --font-en: "Poppins", sans-serif;
+}
+
+html {
+  background: radial-gradient(
+    circle at center,
+    #ffffff 0%,
+    rgba(240, 253, 250, 1) 60%,
+    rgba(94, 234, 212, 0.4) 100%
+  );
+  scroll-behavior: smooth;
+}
+
+body {
+  background-attachment: fixed;
+}
+
+@layer components {
+  .nav-link {
+    @apply px-3 py-2 rounded-xl transition-all duration-300
+    hover:bg-teal-50/60 hover:shadow-md hover:shadow-teal-900/40
+      focus-visible:outline-none;
+  }
+
+  .drawer-group {
+    @apply grid grid-cols-1 divide-y pt-4 divide-teal-900/10;
+  }
+
+  .drawer-link {
+    @apply block w-full px-5 py-3 text-teal-900
+      transition-colors duration-300
+      hover:bg-teal-600/60
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40;
+  }
+
+  .drawer-link[data-active="true"] {
+    @apply bg-teal-100/60 hover:bg-teal-600/60;
+  }
+
+  .footer-link {
+    @apply text-teal-900/90 hover:text-teal-950
+           hover:bg-teal-50/70 rounded-lg px-2 py-1 transition-colors duration-200;
+  }
+}
