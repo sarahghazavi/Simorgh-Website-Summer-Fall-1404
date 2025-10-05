@@ -11,10 +11,10 @@ export default function ProductDetail({ params }) {
 
   return (
     <section className="mx-auto w-[95%] py-8">
-      <h1 className="text-2xl font-bold text-teal-950">{product.title}</h1>
-      <p className="mt-3 text-teal-900/85">{product.summary}</p>
+      <h1 className="text-2xl font-bold text-brand-950">{product.title}</h1>
+      <p className="mt-3 text-brand-900/85">{product.summary}</p>
       {product.price ? (
-        <div className="mt-2 text-sm text-teal-800/80">
+        <div className="mt-2 text-sm text-brand-800/80">
           قیمت: {product.price.toLocaleString()} تومان
         </div>
       ) : null}

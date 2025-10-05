@@ -8,10 +8,10 @@ export default function ProductCard({ slug, title, summary, price }) {
       border border-white/30 bg-white/70 shadow-md backdrop-blur-md transition-colors
       hover:bg-white"
     >
-      <h3 className="font-semibold text-teal-950">{title}</h3>
-      <p className="mt-1 text-teal-900/80">{summary}</p>
+      <h3 className="font-semibold text-brand-950">{title}</h3>
+      <p className="mt-1 text-brand-900/80">{summary}</p>
       {price ? (
-        <div className="mt-2 text-sm text-teal-800/80">
+        <div className="mt-2 text-sm text-brand-800/80">
           قیمت: {price.toLocaleString()} تومان
         </div>
       ) : null}

@@ -1,37 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const Footer = () => {
+export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer
-      className="mx-auto mt-12 mb-5 w-[95%] rounded-2xl
-                bg-teal-500/15 backdrop-blur-md shadow-lg"
+      className="relative mx-auto mt-12 mb-6 w-[95%] rounded-3xl
+                bg-brand-500/15 backdrop-blur-md shadow-lg overflow-hidden"
     >
-      <div className="grid grid-cols-1 gap-8 p-6 md:grid-cols-4">
-        {/* Logo & Brand Name */}
-        <div className="col-span-1 flex items-start gap-3">
+      {/* Feather Symbol */}
+      <div className="pointer-events-none absolute -left-15 bottom-6">
+        <Image
+          src="/images/simurgh-symbol.png"
+          alt=""
+          width={260}
+          height={260}
+          className="object-contain select-none"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 py-6 md:grid-cols-5 md:py-8">
+        {/* 1. Logo */}
+        <div className="justify-self-end">
           <Image
-            src="/logo.jpg"
-            alt="logo"
-            width={48}
-            height={48}
-            className="rounded-full object-contain"
+            src="/images/logo-full.png"
+            alt="simurgh logo"
+            width={180}
+            height={80}
+            className="object-contain"
           />
-          <div>
-            <h3 className="text-teal-950 font-bold">
-              توسعه مواد پیشرفته سیمرغ
-            </h3>
-            <p className="mt-2 text-sm text-teal-950/70">
-              پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته
-            </p>
-          </div>
         </div>
 
-        {/* Quick Access Links */}
-        <nav className="md:ms-auto">
-          <h4 className="mb-3 text-teal-950 font-bold">دسترسی سریع</h4>
+        {/* 2. Brand Name */}
+        <div>
+          <h3 className="text-brand-950 font-bold">توسعه مواد پیشرفته سیمرغ</h3>
+          <p className="mt-2 text-sm leading-7 text-brand-950/70">
+            پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته
+          </p>
+        </div>
+
+        {/* 3. Quick Access Links */}
+        <nav>
+          <h4 className="mb-3 text-brand-950 font-bold">دسترسی سریع</h4>
           <ul className="space-y-3 mt-1">
             <li>
               <Link href="/" className="footer-link">
@@ -66,15 +77,15 @@ const Footer = () => {
           </ul>
         </nav>
 
-        {/* Contact */}
+        {/* 4. Contact */}
         <div>
-          <h4 className="mb-3 text-teal-950 font-bold">ارتباط با ما</h4>
-          <ul className="space-y-3 text-teal-950">
+          <h4 className="mb-3 text-brand-950 font-bold">ارتباط با ما</h4>
+          <ul className="space-y-3 text-brand-950">
             {/* Phone */}
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-teal-700 shadow-md"
+                bg-white/80 text-brand-700 shadow-md"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -86,7 +97,7 @@ const Footer = () => {
                   />
                 </svg>
               </div>
-              <a href="tel:+989121234567" className="footer-link inline-block">
+              <a href="tel:+989121234567" className="footer-link">
                 0912-123-4567
               </a>
             </li>
@@ -95,7 +106,7 @@ const Footer = () => {
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-               bg-white/80 text-teal-700 shadow-md"
+               bg-white/80 text-brand-700 shadow-md"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -114,10 +125,7 @@ const Footer = () => {
                   />
                 </svg>
               </div>
-              <a
-                href="mailto:info@simorgh.ir"
-                className="footer-link inline-block"
-              >
+              <a href="mailto:info@simorgh.ir" className="footer-link">
                 info@simorgh.ir
               </a>
             </li>
@@ -126,7 +134,7 @@ const Footer = () => {
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-teal-700 shadow-md"
+                bg-white/80 text-brand-700 shadow-md"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -145,17 +153,17 @@ const Footer = () => {
                   />
                 </svg>
               </div>
-              <a href="maps.google" className="footer-link inline-block">
+              <a href="maps.google" className="footer-link">
                 تهران، شیخ بهایی
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Social */}
+        {/* 5. Social */}
         <div>
-          <h4 className="mb-3 text-teal-950 font-bold">شبکه‌های اجتماعی</h4>
-          <div className="flex justify-center items-center gap-4">
+          <h4 className="mb-3 text-brand-950 font-bold">شبکه‌های اجتماعی</h4>
+          <div className="flex items-center gap-4">
             <a
               href="https://t.me/"
               aria-label="Telegram"
@@ -232,9 +240,11 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div
         className="flex flex-col-reverse items-center justify-between
-        gap-3 border-t border-white/30 px-6 py-3 text-sm text-teal-900/80 md:flex-row"
+        gap-3 border-t border-white/30 px-6 py-3 text-sm text-brand-900/80 md:flex-row"
       >
-        <span>© {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.</span>
+        <span className="pr-7">
+          © {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.
+        </span>
         <div className="flex items-center gap-3">
           <Link href="/privacy" className="footer-link">
             حریم خصوصی
@@ -246,6 +256,4 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

@@ -12,7 +12,7 @@ const links = [
   { href: "/contact", label: "تماس با ما" },
 ];
 
-const SideDrawer = ({ isOpen, onClose }) => {
+export default function SideDrawer({ isOpen, onClose }) {
   const pathname = usePathname();
 
   return (
@@ -27,10 +27,10 @@ const SideDrawer = ({ isOpen, onClose }) => {
 
       {/* Drawer Bar */}
       <div
-        className={`fixed top-0 left-0 z-[60] h-full w-64
+        className={`fixed top-0 right-0 z-[60] h-full w-64
             bg-white/95 backdrop-blur-xl shadow-xl
             transform transition-transform duration-500 ease-in-out
-            ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+            ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* Close Button */}
         <button
@@ -75,6 +75,4 @@ const SideDrawer = ({ isOpen, onClose }) => {
       </div>
     </>
   );
-};
-
-export default SideDrawer;
+}

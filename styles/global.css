@@ -1,10 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
+/* ==== Theme: fonts + BRAND color scale ==== */
 @theme {
   --font-fa: "Vazirmatn", sans-serif;
   --font-en: "Poppins", sans-serif;
+
+  --color-brand-50: #ecfdfd;
+  --color-brand-100: #d3f7f7;
+  --color-brand-200: #a8ecec;
+  --color-brand-300: #77dede;
+  --color-brand-400: #41c9c9;
+  --color-brand-500: #009999; /* base */
+  --color-brand-600: #0e8080;
+  --color-brand-700: #0e6a6a;
+  --color-brand-800: #0e5454;
+  --color-brand-900: #0c4242;
+  --color-brand-950: #082c2c;
 }
 
 html {
@@ -21,30 +33,49 @@ body {
   background-attachment: fixed;
 }
 
+/* ==== Components ==== */
 @layer components {
   .nav-link {
     @apply px-3 py-2 rounded-xl transition-all duration-300
-    hover:bg-teal-50/60 hover:shadow-md hover:shadow-teal-900/40
+    hover:bg-brand-50/60 hover:shadow-md hover:shadow-brand-900/40
       focus-visible:outline-none;
   }
 
   .drawer-group {
-    @apply grid grid-cols-1 divide-y pt-4 divide-teal-900/10;
+    @apply grid grid-cols-1 divide-y pt-4 divide-brand-900/10;
   }
 
   .drawer-link {
-    @apply block w-full px-5 py-3 text-teal-900
+    @apply block w-full px-5 py-3 text-brand-900
       transition-colors duration-300
-      hover:bg-teal-600/60
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40;
+      hover:bg-brand-600/60
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/40;
   }
 
   .drawer-link[data-active="true"] {
-    @apply bg-teal-100/60 hover:bg-teal-600/60;
+    @apply bg-brand-100/60 hover:bg-brand-600/60;
   }
 
   .footer-link {
-    @apply text-teal-900/90 hover:text-teal-950
-           hover:bg-teal-50/70 rounded-lg px-2 py-1 transition-colors duration-200;
+    @apply text-brand-900/90 hover:text-brand-950
+           hover:bg-brand-50/70 rounded-lg px-2 py-1 transition-colors duration-200;
   }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s ease-out;
 }

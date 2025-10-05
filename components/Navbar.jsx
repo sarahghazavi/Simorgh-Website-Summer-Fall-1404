@@ -5,7 +5,7 @@ import Image from "@node_modules/next/image";
 import Link from "next/link";
 import SideDrawer from "./SideDrawer";
 
-const Navbar = () => {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -32,47 +32,46 @@ const Navbar = () => {
           transition-all duration-500
           ${
             scrolled
-              ? "bg-teal-500/20 backdrop-blur-2xl shadow-xl"
-              : "bg-teal-500/50 backdrop-blur-md shadow-lg"
+              ? "bg-brand-500/20 backdrop-blur-2xl shadow-xl"
+              : "bg-brand-500/50 backdrop-blur-md shadow-lg"
           }`}
       >
+        {/* Menu Bar Button */}
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="nav-link !p-2 rounded-full cursor-pointer"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6h18M3 12h18M3 18h18"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
         {/* Logo & Brand Name */}
         <Link href="/" className="flex items-center gap-4">
           <Image
-            src="/logo.jpg"
+            src="/images/logo.png"
             alt="logo"
             width={48}
             height={48}
-            className="rounded-full object-contain"
+            className="object-contain"
           />
-          <span className="text-base font-bold text-teal-950">
+          <span className="text-base font-bold text-brand-950">
             توسعه مواد پیشرفته سیمرغ
           </span>
         </Link>
 
         {/* Left Side */}
-        <div className="ms-auto flex flex-row-reverse items-center gap-2 text-teal-950">
-          {/* Menu Bar Button */}
-          <button
-            onClick={() => setMenuOpen(true)}
-            className="nav-link !p-2 rounded-full cursor-pointer"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 6h18M3 12h18M3 18h18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-
+        <div className="ms-auto flex flex-row-reverse items-center gap-2 text-brand-950">
           {/* Phone Number */}
           <a
             href="tel:+989121234567"
@@ -102,13 +101,13 @@ const Navbar = () => {
             className={`
               flex items-center overflow-hidden rounded-full bg-white/90
               shadow-sm transition-all duration-300
-              hover:bg-teal-50/90 hover:shadow-md hover:shadow-teal-900/40
+              hover:bg-brand-50/90 hover:shadow-md hover:shadow-brand-900/40
               ${searchOpen ? "w-80 ps-3 pe-2" : "w-10 ps-0 pe-0"}`}
           >
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center text-teal-800 cursor-pointer"
+              className="grid h-10 w-10 place-items-center text-brand-800 cursor-pointer"
             >
               <svg
                 width="18"
@@ -135,7 +134,7 @@ const Navbar = () => {
               onChange={(e) => setQuery(e.target.value)}
               className={`
                 ${searchOpen ? "w-full px-2" : "w-0 px-0"}
-                h-10 bg-transparent text-sm text-teal-950 placeholder:text-teal-700/60
+                h-10 bg-transparent text-sm text-brand-950 placeholder:text-brand-700/60
                 outline-none transition-all duration-400`}
             />
 
@@ -143,7 +142,7 @@ const Navbar = () => {
               <button
                 type="submit"
                 className="hidden md:block rounded-full
-                bg-teal-600 px-3 py-1 text-white hover:bg-teal-700 cursor-pointer
+                bg-brand-600 px-3 py-1 text-white hover:bg-brand-700 cursor-pointer
                 transition-all duration-300"
               >
                 جستجو
@@ -155,6 +154,4 @@ const Navbar = () => {
       <SideDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
-};
-
-export default Navbar;
+}

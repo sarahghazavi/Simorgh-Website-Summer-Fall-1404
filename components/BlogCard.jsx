@@ -20,7 +20,7 @@ export default function BlogCard({ slug, title, summary, date, image }) {
       {/* Image */}
       <div
         className="relative aspect-[16/9] w-full flex items-center justify-center
-        bg-teal-700/10"
+        bg-brand-700/10"
       >
         {image ? (
           <Image
@@ -32,7 +32,7 @@ export default function BlogCard({ slug, title, summary, date, image }) {
             priority={false}
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center text-teal-700/50">
+          <div className="absolute inset-0 grid place-items-center text-brand-700/50">
             تصویر موجود نیست
           </div>
         )}
@@ -44,13 +44,13 @@ export default function BlogCard({ slug, title, summary, date, image }) {
         <div className="flex items-center justify-between mb-5">
           <Link
             href={`/blogs/${slug}`}
-            className="font-semibold text-teal-700 hover:text-teal-900
+            className="font-semibold text-brand-700 hover:text-brand-900
             transition-colors duration-200"
           >
             {title}
           </Link>
           {formattedDate && (
-            <span className="text-sm text-teal-900/50 whitespace-nowrap">
+            <span className="text-sm text-brand-900/50 whitespace-nowrap">
               {formattedDate}
             </span>
           )}
@@ -58,15 +58,15 @@ export default function BlogCard({ slug, title, summary, date, image }) {
 
         {/* Summary */}
         {summary && (
-          <p className="mb-5 text-teal-900/90 line-clamp-2">{summary}</p>
+          <p className="mb-5 text-brand-900/90 line-clamp-2">{summary}</p>
         )}
 
         {/* Read More */}
         <div>
           <Link
             href={`/blogs/${slug}`}
-            className="inline-flex items-center gap-1 text-teal-900/50
-            hover:text-teal-950/70 transition-all duration-200 group"
+            className="inline-flex items-center gap-1 text-brand-900/50
+            hover:text-brand-950/70 transition-all duration-200 group"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
