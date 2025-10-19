@@ -1,31 +1,151 @@
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-/* ==== Theme: fonts + BRAND color scale ==== */
 @theme {
   --font-fa: "Vazirmatn", sans-serif;
   --font-en: "Poppins", sans-serif;
 
-  --color-brand-50: #ecfdfd;
-  --color-brand-100: #d3f7f7;
-  --color-brand-200: #a8ecec;
-  --color-brand-300: #77dede;
-  --color-brand-400: #41c9c9;
-  --color-brand-500: #009999; /* base */
-  --color-brand-600: #0e8080;
-  --color-brand-700: #0e6a6a;
-  --color-brand-800: #0e5454;
-  --color-brand-900: #0c4242;
-  --color-brand-950: #082c2c;
+  /* Primary – Blue */
+  --color-primary-50: #f4fafb;
+  --color-primary-100: #e6f3f6;
+  --color-primary-200: #cbe7ed;
+  --color-primary-300: #9fd1da;
+  --color-primary-400: #67b4c2;
+  --color-primary-500: #2c94a7; /* base */
+  --color-primary-600: #1d7a8b;
+  --color-primary-700: #166473;
+  --color-primary-800: #114e5a;
+  --color-primary-900: #0c3d46;
+  --color-primary-950: #072a31;
+
+  /* Accent – Purple */
+  --color-accent-050: #f4eef8;
+  --color-accent-100: #eadcf4;
+  --color-accent-200: #d3b7e8;
+  --color-accent-300: #b78dd8;
+  --color-accent-400: #975ec5;
+  --color-accent-500: #7a3e9d; /* base */
+  --color-accent-600: #6a2f8e;
+  --color-accent-700: #5a257c;
+  --color-accent-800: #4a1f66;
+  --color-accent-900: #3b1b52;
+
+  /* Neutral – Gray */
+  --color-neutral-050: #f6f7f8;
+  --color-neutral-100: #eceff1;
+  --color-neutral-200: #dbe1e6;
+  --color-neutral-300: #c7ced6;
+  --color-neutral-400: #aeb7c1;
+  --color-neutral-500: #959ea9; /* base */
+  --color-neutral-600: #7b8591;
+  --color-neutral-700: #5f6974;
+  --color-neutral-800: #464f57;
+  --color-neutral-900: #2f3439;
+
+  /* Text */
+  --color-heading: var(--color-neutral-900);
+  --color-heading-hover: var(--color-primary-800);
+  --color-text: var(--color-neutral-700);
+
+  /* Icons */
+  --color-icon-bg: var(--color-accent-600);
+  --color-icon-text: var(--color-accent-700);
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: rgba(255, 255, 255, 0.85);
+  --color-surface-tint: var(--color-primary-50);
+  --color-border: rgba(255, 255, 255, 0.3);
+  --color-divider: var(--color-neutral-200);
+
+  /* Card frame */
+  --color-card-bg: var(--color-surface-muted);
+  --color-card-corner: var(--color-primary-300);
+
+  /* Buttons */
+  --color-btn-primary-bg: var(--color-primary-600);
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg-hover: var(--color-primary-700);
+
+  --color-btn-accent-bg: var(--color-accent-600);
+  --color-btn-accent-text: #ffffff;
+  --color-btn-accent-bg-hover: var(--color-accent-700);
+
+  --color-btn-light-bg: var(--color-neutral-200);
+  --color-btn-light-text: var(--color-neutral-600);
+  --color-btn-shadow-hover: var(--color-neutral-900);
+
+  --color-btn-dark-bg: var(--color-primary-600);
+  --color-btn-dark-text: #ffffff;
+  --color-btn-dark-bg-hover: var(--color-primary-700);
+
+  /* Image placeholders */
+  --color-image-bg: var(--color-neutral-800);
+
+  /* Scroll to top */
+  --color-stt-bg: var(--color-accent-600);
+  --color-stt: #ffffff;
+  --color-stt-bg-hover: var(--color-accent-700);
+
+  /* Team/Profile card */
+  --color-profile-bg-lead: var(--color-accent-400);
+  --color-profile-shadow-lead: var(--color-accent-600);
+  --color-profile-text: var(--color-neutral-900);
+  --color-profile-text-lead: var(--color-accent-700);
+
+  /* Footer */
+  --color-footer-bg: var(--color-primary-500);
+  --color-footer-heading: var(--color-neutral-100);
+  --color-footer-text: var(--color-neutral-200);
+  --color-footer-text-bg-hover: var(--color-neutral-200);
+  --color-footer-icon-bg: var(--color-primary-500);
+  --color-footer-icon-text: var(--color-primary-700);
+
+  /* Navbar */
+  --color-navbar-bg: var(--color-accent-500);
+  --color-navbar-heading: var(--color-neutral-100);
+  --color-navbar-text: var(--color-neutral-200);
+  --color-navbar-text-dark: var(--color-neutral-600);
+
+  --color-navbar-search-btn-bg: var(--color-accent-200);
+  --color-navbar-search-text: var(--color-accent-700);
+  --color-navbar-search-submit: var(--color-accent-600);
+
+  /* Side Drawer */
+  --color-sidebar-dividor: var(--color-neutral-700);
+  --color-sidebar-text: var(--color-neutral-800);
+  --color-sidebar-bg-active: var(--color-primary-300);
+  --color-sidebar-bg-cursor: var(--color-primary-600);
+
+  /* Home: extra color tokens */
+  --color-blob-1: var(--color-primary-300);
+  --color-blob-2: var(--color-accent-300);
 }
 
-html {
+/* html {
   background: radial-gradient(
     circle at center,
-    #ffffff 0%,
-    rgba(240, 253, 250, 1) 60%,
-    rgba(94, 234, 212, 0.4) 100%
+    rgba(255, 255, 255, 1) 0%,
+    rgba(100, 100, 100, 0.1) 60%,
+    rgba(70, 79, 87, 0.4) 100%
   );
+  scroll-behavior: smooth;
+} */
+html {
+  /* left green band + right purple band over a white base */
+  background:
+    /* left band (green → transparent) */ linear-gradient(
+      to right,
+      rgba(83, 83, 83, 0.35),
+      rgba(0, 153, 153, 0) 35%
+    ),
+    /* right band (purple → transparent) */
+      linear-gradient(
+        to left,
+        rgba(122, 62, 157, 0.35),
+        rgba(122, 62, 157, 0) 35%
+      ),
+    #ffffff;
   scroll-behavior: smooth;
 }
 
@@ -33,32 +153,68 @@ body {
   background-attachment: fixed;
 }
 
-/* ==== Components ==== */
 @layer components {
-  .nav-link {
-    @apply px-3 py-2 rounded-xl transition-all duration-300
-    hover:bg-brand-50/60 hover:shadow-md hover:shadow-brand-900/40
-      focus-visible:outline-none;
+  .btn-frame {
+    @apply rounded-full px-5 py-2 
+    focus-visible:outline-none;
   }
 
-  .drawer-group {
-    @apply grid grid-cols-1 divide-y pt-4 divide-brand-900/10;
+  .btn-light {
+    @apply bg-transparent text-btn-light-text
+    hover:bg-btn-light-bg/60
+    hover:shadow-md hover:shadow-btn-shadow-hover/40
+    transition-all duration-300;
   }
 
-  .drawer-link {
-    @apply block w-full px-5 py-3 text-brand-900
-      transition-colors duration-300
-      hover:bg-brand-600/60
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/40;
+  .btn-dark {
+    @apply bg-btn-dark-bg text-btn-dark-text
+    hover:bg-btn-dark-bg-hover/90
+    hover:shadow-md hover:shadow-btn-shadow-hover/40
+    transition-all duration-300;
   }
 
-  .drawer-link[data-active="true"] {
-    @apply bg-brand-100/60 hover:bg-brand-600/60;
+  .btn-accent {
+    @apply bg-btn-accent-bg text-btn-accent-text
+    hover:bg-btn-accent-bg-hover
+    hover:shadow-md hover:shadow-btn-shadow-hover/40
+    transition-all duration-300;
   }
 
   .footer-link {
-    @apply text-brand-900/90 hover:text-brand-950
-           hover:bg-brand-50/70 rounded-lg px-2 py-1 transition-colors duration-200;
+    @apply rounded-lg px-3 py-1
+    text-footer-text hover:text-footer-heading
+    hover:bg-footer-text-bg-hover/50
+    transition-all duration-300;
+  }
+
+  .social-icons {
+    @apply p-2 rounded-full cursor-pointer focus-visible:outline-none
+    text-footer-text
+    hover:text-white hover:shadow-md hover:shadow-black/40
+    transition-all duration-300;
+  }
+
+  .navbar-icon {
+    @apply bg-transparent text-navbar-text
+    hover:text-navbar-text-dark hover:bg-btn-light-bg/80  
+    hover:shadow-md hover:shadow-btn-shadow-hover/40
+    transition-all duration-300;
+  }
+
+  .drawer-group {
+    @apply grid grid-cols-1 divide-y pt-4 divide-sidebar-dividor/10;
+  }
+
+  .drawer-link {
+    @apply block w-full px-5 py-3 focus-visible:outline-none
+    text-sidebar-text
+    focus-visible:ring-2 focus-visible:ring-sidebar-bg-active/40
+    hover:bg-sidebar-bg-cursor/60
+    transition-colors duration-300;
+  }
+
+  .drawer-link[data-active="true"] {
+    @apply bg-sidebar-bg-active/20 hover:bg-sidebar-bg-cursor/60;
   }
 }
 

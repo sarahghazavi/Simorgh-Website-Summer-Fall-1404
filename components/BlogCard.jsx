@@ -12,15 +12,13 @@ export default function BlogCard({ slug, title, summary, date, image }) {
 
   return (
     <div
-      className="block rounded-2xl overflow-hidden
-      border border-white/30 bg-white/70 shadow-md backdrop-blur-md
-      transition-colors hover:bg-white"
-      aria-label={title}
+      className="block rounded-2xl overflow-hidden border
+      border-white/30 bg-white/70 shadow-md backdrop-blur-md"
     >
       {/* Image */}
       <div
         className="relative aspect-[16/9] w-full flex items-center justify-center
-        bg-brand-700/10"
+        bg-image-bg/20"
       >
         {image ? (
           <Image
@@ -29,10 +27,9 @@ export default function BlogCard({ slug, title, summary, date, image }) {
             fill
             className="object-contain"
             sizes="(min-width: 768px) 33vw, 100vw"
-            priority={false}
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center text-brand-700/50">
+          <div className="absolute inset-0 grid place-items-center text-image-bg">
             تصویر موجود نیست
           </div>
         )}
@@ -41,33 +38,30 @@ export default function BlogCard({ slug, title, summary, date, image }) {
       {/* Content */}
       <div className="p-5">
         {/* Title & Date */}
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-4">
           <Link
             href={`/blogs/${slug}`}
-            className="font-semibold text-brand-700 hover:text-brand-900
-            transition-colors duration-200"
+            className="font-semibold text-heading hover:text-heading-hover
+            transition-all duration-300"
           >
             {title}
           </Link>
-
           {formattedDate && (
-            <span className="text-sm text-brand-900/50 whitespace-nowrap">
+            <span className="text-sm text-text/50 whitespace-nowrap">
               {formattedDate}
             </span>
           )}
         </div>
 
         {/* Summary */}
-        {summary && (
-          <p className="mb-5 text-brand-900/90 line-clamp-2">{summary}</p>
-        )}
+        {summary && <p className="mb-4 text-text/90 line-clamp-2">{summary}</p>}
 
         {/* Read More */}
         <div>
           <Link
             href={`/blogs/${slug}`}
-            className="inline-flex items-center gap-1 text-brand-900/50
-            hover:text-brand-950/70 transition-all duration-200 group"
+            className="inline-flex items-center gap-1 text-text/50
+            hover:text-heading/70 transition-all duration-300 group"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +71,7 @@ export default function BlogCard({ slug, title, summary, date, image }) {
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth="2"
-              className="transition-transform duration-200 group-hover:-translate-x-1"
+              className="transition-transform duration-300 group-hover:-translate-x-1"
             >
               <path
                 strokeLinecap="round"
@@ -87,7 +81,7 @@ export default function BlogCard({ slug, title, summary, date, image }) {
             </svg>
             <span
               className="border-b border-transparent
-              group-hover:border-current transition-all duration-200"
+              group-hover:border-current transition-all duration-300"
             >
               بیشتر بخوانید...
             </span>

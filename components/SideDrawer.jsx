@@ -7,9 +7,11 @@ const links = [
   { href: "/", label: "خانه" },
   { href: "/products", label: "محصولات" },
   { href: "/blogs", label: "مقالات و پژوهش‌ها" },
-  { href: "/terms", label: "قوانین و شرایط" },
+  { href: "/devices", label: "دستگاه‌ها و تجهیزات" },
+  // { href: "/terms", label: "قوانین و شرایط" },
   { href: "/about", label: "درباره ما" },
   { href: "/contact", label: "تماس با ما" },
+  // { href: "/privacy", label: "حریم خصوصی" },
 ];
 
 export default function SideDrawer({ isOpen, onClose }) {
@@ -28,9 +30,9 @@ export default function SideDrawer({ isOpen, onClose }) {
       {/* Drawer Bar */}
       <div
         className={`fixed top-0 right-0 z-[60] h-full w-64
-            bg-white/95 backdrop-blur-xl shadow-xl
-            transform transition-transform duration-500 ease-in-out
-            ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+          bg-white/95 backdrop-blur-xl shadow-xl
+          transform transition-transform duration-500 ease-in-out
+          ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* Close Button */}
         <button
@@ -38,7 +40,8 @@ export default function SideDrawer({ isOpen, onClose }) {
           className="absolute top-4 right-4 grid h-9 w-9 place-items-center
                     rounded-full text-red-600
                     hover:bg-red-100/80 hover:shadow-md hover:shadow-red-700/40
-                    transition-all duration-300 cursor-pointer"
+                    transition-all duration-300
+                    cursor-pointer"
         >
           <svg
             width="18"

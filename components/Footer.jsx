@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer
       className="relative mx-auto mt-12 mb-6 w-[95%] rounded-3xl
-                bg-brand-500/15 backdrop-blur-md shadow-lg overflow-hidden"
+                bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden"
     >
       {/* Feather Symbol */}
       <div className="pointer-events-none absolute -left-15 bottom-6">
@@ -34,15 +34,17 @@ export default function Footer() {
 
         {/* 2. Brand Name */}
         <div>
-          <h3 className="text-brand-950 font-bold">توسعه مواد پیشرفته سیمرغ</h3>
-          <p className="mt-2 text-sm leading-7 text-brand-950/70">
+          <h3 className="text-footer-heading font-bold">
+            توسعه مواد پیشرفته سیمرغ
+          </h3>
+          <p className="mt-2 text-sm leading-7 text-footer-text/70">
             پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته
           </p>
         </div>
 
         {/* 3. Quick Access Links */}
         <nav>
-          <h4 className="mb-3 text-brand-950 font-bold">دسترسی سریع</h4>
+          <h4 className="mb-3 text-footer-heading font-bold">دسترسی سریع</h4>
           <ul className="space-y-3 mt-1">
             <li>
               <Link href="/" className="footer-link">
@@ -79,13 +81,13 @@ export default function Footer() {
 
         {/* 4. Contact */}
         <div>
-          <h4 className="mb-3 text-brand-950 font-bold">ارتباط با ما</h4>
-          <ul className="space-y-3 text-brand-950">
+          <h4 className="mb-3 text-footer-heading font-bold">ارتباط با ما</h4>
+          <ul className="space-y-3 text-footer-heading">
             {/* Phone */}
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-brand-700 shadow-md"
+                bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -97,8 +99,8 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <a href="tel:+989121234567" className="footer-link">
-                0912-123-4567
+              <a href="tel:021-88053068" className="footer-link break-words">
+                021-88053068
               </a>
             </li>
 
@@ -106,7 +108,7 @@ export default function Footer() {
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-               bg-white/80 text-brand-700 shadow-md"
+               bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -125,8 +127,11 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <a href="mailto:info@simorgh.ir" className="footer-link">
-                info@simorgh.ir
+              <a
+                href="mailto:info@simurghchem.com"
+                className="footer-link break-words"
+              >
+                info@simurghchem.com
               </a>
             </li>
 
@@ -134,7 +139,7 @@ export default function Footer() {
             <li className="flex items-center gap-3">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-brand-700 shadow-md"
+                bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
@@ -153,24 +158,28 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <a href="maps.google" className="footer-link">
-                تهران، شیخ بهایی
+              <a
+                href="https://maps.app.goo.gl/oMPzSHADwCWBruuk9"
+                className="footer-link break-words"
+              >
+                تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳،
+                طبقه ۹
               </a>
             </li>
           </ul>
         </div>
 
         {/* 5. Social */}
-        <div>
-          <h4 className="mb-3 text-brand-950 font-bold">شبکه‌های اجتماعی</h4>
+        <div className="mr-2">
+          <h4 className="mb-3 text-footer-heading font-bold">
+            شبکه‌های اجتماعی
+          </h4>
           <div className="flex items-center gap-4">
             {/* Telegram */}
             <a
               href="https://t.me/"
               aria-label="Telegram"
-              className="nav-link !p-2 rounded-full cursor-pointer
-              transition-all duration-200
-              hover:bg-[#37B7EA] hover:text-white"
+              className="social-icons hover:bg-[#37B7EA]"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -203,9 +212,7 @@ export default function Footer() {
             <a
               href="https://instagram.com/"
               aria-label="Instagram"
-              className="nav-link !p-2 rounded-full cursor-pointer
-              transition-all duration-200
-              hover:bg-[#FD5D93] hover:text-white"
+              className="social-icons hover:bg-[#FD5D93]"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -241,9 +248,7 @@ export default function Footer() {
             <a
               href="https://linkedin.com/"
               aria-label="LinkedIn"
-              className="nav-link !p-2 rounded-full cursor-pointer
-              transition-all duration-200
-              hover:bg-[#0a66c2] hover:text-white"
+              className="social-icons hover:bg-[#0a66c2]"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -264,20 +269,21 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div
-        className="flex flex-col-reverse items-center justify-between
-        gap-3 border-t border-white/30 px-6 py-3 text-sm text-brand-900/80 md:flex-row"
+        className="flex flex-col-reverse items-center justify-between px-6 py-3
+        gap-3 text-sm md:flex-row
+        border-t border-white/30 text-footer-text/80"
       >
         <span className="pr-7">
           © {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.
         </span>
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <Link href="/privacy" className="footer-link">
             حریم خصوصی
           </Link>
           <Link href="/terms" className="footer-link">
             قوانین و شرایط
           </Link>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

@@ -10,15 +10,13 @@ export default function ProductCard({
 }) {
   return (
     <div
-      className="block rounded-2xl overflow-hidden
-      border border-white/30 bg-white/70 shadow-md backdrop-blur-md
-      transition-colors hover:bg-white"
-      aria-label={title}
+      className="block rounded-2xl overflow-hidden border
+      border-white/30 bg-white/70 shadow-md backdrop-blur-md"
     >
       {/* Image */}
       <div
         className="relative aspect-[16/9] w-full flex items-center justify-center
-        bg-brand-700/10"
+        bg-image-bg/20"
       >
         {image ? (
           <Image
@@ -29,7 +27,7 @@ export default function ProductCard({
             sizes="(min-width: 768px) 33vw, 100vw"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center text-brand-700/50">
+          <div className="absolute inset-0 grid place-items-center text-image-bg">
             تصویر موجود نیست
           </div>
         )}
@@ -38,11 +36,11 @@ export default function ProductCard({
       {/* Content */}
       <div className="p-5">
         {/* Title */}
-        <div className="mb-3">
+        <div className="mb-4">
           <Link
             href={`/products/${slug}`}
-            className="font-semibold text-brand-700 hover:text-brand-900
-          transition-colors duration-200"
+            className="font-semibold text-heading hover:text-heading-hover
+            transition-all duration-300"
           >
             {title}
           </Link>
@@ -50,21 +48,21 @@ export default function ProductCard({
 
         {/* Explanation */}
         {explanation && (
-          <p className="text-brand-900/90 line-clamp-2 mb-3">{explanation}</p>
+          <p className="text-text/90 line-clamp-2 mb-4">{explanation}</p>
         )}
 
         {/* Price & Read More */}
         <div className="flex items-center justify-between">
           {price != null && (
-            <div className="text-sm text-brand-800/80">
+            <div className="text-sm text-text/70">
               قیمت: {Number(price).toLocaleString("fa-IR")} تومان
             </div>
           )}
 
           <Link
             href={`/products/${slug}`}
-            className="inline-flex items-center gap-1 text-brand-900/50
-            hover:text-brand-950/70 transition-all duration-200 group"
+            className="inline-flex items-center gap-1 text-text/50
+            hover:text-heading/70 transition-all duration-300 group"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -74,7 +72,7 @@ export default function ProductCard({
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth="2"
-              className="transition-transform duration-200 group-hover:-translate-x-1"
+              className="transition-transform duration-300 group-hover:-translate-x-1"
             >
               <path
                 strokeLinecap="round"
@@ -84,9 +82,9 @@ export default function ProductCard({
             </svg>
             <span
               className="border-b border-transparent
-              group-hover:border-current transition-all duration-200"
+              group-hover:border-current transition-all duration-300"
             >
-              مشاهده محصول{" "}
+              مشاهده محصول
             </span>
           </Link>
         </div>

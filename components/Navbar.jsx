@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Image from "@node_modules/next/image";
 import Link from "next/link";
@@ -29,17 +28,17 @@ export default function Navbar() {
         className={`
           sticky top-5 z-50 mx-auto w-[95%]
           flex items-center rounded-2xl p-4 gap-4
-          transition-all duration-500
+          transition-all duration-300
           ${
             scrolled
-              ? "bg-brand-500/20 backdrop-blur-2xl shadow-xl"
-              : "bg-brand-500/50 backdrop-blur-md shadow-lg"
+              ? "bg-navbar-bg/60 backdrop-blur-2xl shadow-xl"
+              : "bg-navbar-bg backdrop-blur-md shadow-lg"
           }`}
       >
         {/* Menu Bar Button */}
         <button
           onClick={() => setMenuOpen(true)}
-          className="nav-link !p-2 rounded-full cursor-pointer"
+          className="navbar-icon p-2 rounded-full cursor-pointer"
         >
           <svg
             width="22"
@@ -56,6 +55,7 @@ export default function Navbar() {
             />
           </svg>
         </button>
+
         {/* Logo & Brand Name */}
         <Link href="/" className="flex items-center gap-4">
           <Image
@@ -65,19 +65,22 @@ export default function Navbar() {
             height={48}
             className="object-contain"
           />
-          <span className="text-base font-bold text-brand-950">
+          <span className="text-base font-bold text-navbar-heading">
             توسعه مواد پیشرفته سیمرغ
           </span>
         </Link>
 
         {/* Left Side */}
-        <div className="ms-auto flex flex-row-reverse items-center gap-2 text-brand-950">
+        <div
+          className="ms-auto flex flex-row-reverse items-center gap-2
+          text-navbar-text"
+        >
           {/* Phone Number */}
           <a
-            href="tel:+989121234567"
-            className="nav-link flex items-center gap-2"
+            href="tel:021-88053068"
+            className="navbar-icon px-3 py-2 rounded-xl flex items-center gap-2"
           >
-            <span className="font-medium hidden sm:inline">0912-123-4567</span>
+            <span className="font-medium hidden sm:inline">021-88053068</span>
             <svg
               width="18"
               height="18"
@@ -99,15 +102,17 @@ export default function Navbar() {
           <form
             onSubmit={onSubmit}
             className={`
-              flex items-center overflow-hidden rounded-full bg-white/90
-              shadow-sm transition-all duration-300
-              hover:bg-brand-50/90 hover:shadow-md hover:shadow-brand-900/40
+              flex items-center overflow-hidden rounded-full
+              bg-navbar-search-btn-bg shadow-sm
+              hover:bg-white/90 hover:shadow-sm hover:shadow-btn-shadow-hover/40
+              transition-all duration-300              
               ${searchOpen ? "w-80 ps-3 pe-2" : "w-10 ps-0 pe-0"}`}
           >
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center text-brand-800 cursor-pointer"
+              className="grid h-10 w-10 place-items-center
+              text-btn-accent-bg cursor-pointer"
             >
               <svg
                 width="18"
@@ -134,15 +139,18 @@ export default function Navbar() {
               onChange={(e) => setQuery(e.target.value)}
               className={`
                 ${searchOpen ? "w-full px-2" : "w-0 px-0"}
-                h-10 bg-transparent text-sm text-brand-950 placeholder:text-brand-700/60
-                outline-none transition-all duration-400`}
+                h-10 outline-none
+                bg-transparent text-sm text-navbar-search-text
+                placeholder:text-navbar-search-text/40
+                transition-all duration-300`}
             />
 
             {searchOpen && (
               <button
                 type="submit"
-                className="hidden md:block rounded-full
-                bg-brand-600 px-3 py-1 text-white hover:bg-brand-700 cursor-pointer
+                className="hidden md:block rounded-full px-3 py-1
+                bg-navbar-search-submit/80 text-white 
+                hover:bg-navbar-search-submit cursor-pointer
                 transition-all duration-300"
               >
                 جستجو
