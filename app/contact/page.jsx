@@ -26,41 +26,34 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="mx-auto w-[95%] py-10">
+    <main className="mx-auto w-[95%] py-8">
       {/* Hero */}
-      <section
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-10
-        bg-white/70 backdrop-blur-md border border-white/30 shadow-lg"
-      >
-        {/* Blobs */}
-        <div
-          className="pointer-events-none absolute -top-10 -left-10 h-40 w-40
-          rounded-full bg-blob-1/30 blur-3xl"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-10 -right-10 h-44 w-44
-          rounded-full bg-blob-2/40 blur-3xl"
-        />
+      <section className="mt-10 mb-10">
+        <div className="glass-surface">
+          <div className="soft-shine" />
+          <div className="glass-ring" />
 
-        <div className="relative">
-          <h1 className="text-2xl sm:text-3xl font-bold text-heading mb-3">
-            تماس با سیمرغ
-          </h1>
-          <p className="text-text/80">
-            برای مشاوره، استعلام محصول یا همکاری پژوهشی می‌توانید از فرم زیر،
-            ایمیل و تلفن استفاده کنید.
-          </p>
+          <div className="relative p-10">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-heading mb-3">
+                تماس با سیمرغ
+              </h1>
+              <p className="text-text/80">
+                برای مشاوره، استعلام محصول یا همکاری پژوهشی می‌توانید از فرم
+                زیر، ایمیل و تلفن استفاده کنید.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Content */}
-      <section className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <section className="mt-10 mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 items-stretch">
         {/* Contact Info */}
-        <aside
-          className="rounded-2xl p-6
-          bg-white/80 backdrop-blur-md border border-white/40 shadow-md"
-        >
-          <h2 className="text-xl font-semibold text-heading mb-4">
+        <aside className="glass-surface p-10 h-full flex flex-col">
+          <div className="soft-shine" />
+          <div className="glass-ring" />
+          <h2 className="text-xl font-semibold text-heading mb-7">
             راه‌های ارتباطی
           </h2>
 
@@ -85,7 +78,7 @@ export default function ContactPage() {
                 <div className="font-medium mb-2 px-2">تلفن</div>
                 <a
                   href="tel:021-88053068"
-                  className="footer-link px-2 text-text inline-block ml-2"
+                  className="footer-link px-2 text-text inline-block ml-3"
                 >
                   021-88053068
                 </a>
@@ -153,7 +146,7 @@ export default function ContactPage() {
               </div>
               <div className="flex-1">
                 <div className="font-medium mb-2 px-2">آدرس</div>
-                <span className="px-2 text-text block">
+                <span className="px-2 text-text block text-justify">
                   تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه
                   ۳، طبقه ۹
                 </span>
@@ -185,7 +178,7 @@ export default function ContactPage() {
               </div>
               <div className="flex-1">
                 <div className="font-medium mb-2 px-2">آدرس کارخانه</div>
-                <span className="px-2 text-text block">
+                <span className="px-2 text-text block text-justify">
                   قزوین، شهرک صنعتی کاسپین ۱، کمربندی دهخدا، خیابان شریعتی، شرکت
                   سیمرغ
                   <br />
@@ -226,7 +219,8 @@ export default function ContactPage() {
           </ul>
 
           {/* Quick Actions */}
-          <div className="mt-20 flex items-center gap-3">
+          {/* <div className="mt-15 flex items-center justify-center gap-25"> */}
+          <div className="mt-6 flex items-center justify-center gap-4">
             <a href="tel:021-88053068-69" className="btn-frame btn-dark">
               تماس تلفنی
             </a>
@@ -237,124 +231,129 @@ export default function ContactPage() {
         </aside>
 
         {/* Form */}
-        <section
-          className="rounded-2xl p-6
-          bg-white/80 backdrop-blur-md border border-white/40 shadow-md"
-        >
-          <h2 className="text-xl font-semibold text-heading mb-4">فرم تماس</h2>
+        <section className="mb-10 h-full">
+          <div className="glass-surface p-10 h-full flex flex-col">
+            <div className="soft-shine" />
+            <div className="glass-ring" />
+            <h2 className="text-xl font-semibold text-heading mb-7">
+              فرم تماس
+            </h2>
 
-          {status && (
-            <div
-              className={`mb-4 rounded-xl px-4 py-3 text-sm ${
-                status.type === "success"
-                  ? "bg-primary-50 text-primary-800"
-                  : "bg-accent-50 text-accent-800"
-              }`}
-            >
-              {status.msg}
-            </div>
-          )}
-
-          <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label className="block text-sm text-text mb-4">
-                  نام و نام‌خانوادگی
-                </label>
-                <input
-                  name="name"
-                  type="text"
-                  required
-                  className="w-full rounded-xl px-3 py-2 outline-none
-                  border border-navbar-bg/40 bg-white/90
-                  focus:ring-2 focus:ring-navbar-bg/40"
-                  placeholder="محمد قاسمی"
-                />
-              </div>
-              <div>
-                <label className="block text-sm text-text mb-4">ایمیل</label>
-                <input
-                  name="email"
-                  type="email"
-                  dir="ltr"
-                  required
-                  className="w-full rounded-xl px-3 py-2 outline-none
-                  border border-navbar-bg/40 bg-white/90
-                  focus:ring-2 focus:ring-navbar-bg/40"
-                  placeholder="example@email.com"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label className="block text-sm text-text mb-4">تلفن</label>
-                <input
-                  name="phone"
-                  type="tel"
-                  dir="ltr"
-                  className="w-full rounded-xl px-3 py-2 outline-none
-                  border border-navbar-bg/40 bg-white/90
-                  focus:ring-2 focus:ring-navbar-bg/40"
-                  placeholder="0912xxxxxxx"
-                />
-              </div>
-              <div>
-                <label className="block text-sm text-text mb-4">موضوع</label>
-                <input
-                  name="subject"
-                  type="text"
-                  className="w-full rounded-xl px-3 py-2 outline-none
-                  border border-navbar-bg/40 bg-white/90
-                  focus:ring-2 focus:ring-navbar-bg/40"
-                  placeholder="موضوع پیام"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm text-text mb-4">متن پیام</label>
-              <textarea
-                name="message"
-                rows={5}
-                required
-                className="w-full rounded-xl px-3 py-2 outline-none
-                border border-navbar-bg/40 bg-white/90
-                focus:ring-2 focus:ring-navbar-bg/40"
-                placeholder="سلام... "
-              />
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-frame btn-accent disabled:opacity-60
-                disabled:cursor-none hover:cursor-pointer"
+            {status && (
+              <div
+                className={`mb-4 rounded-xl px-4 py-3 text-sm ${
+                  status.type === "success"
+                    ? "bg-primary-50 text-primary-800"
+                    : "bg-accent-50 text-accent-800"
+                }`}
               >
-                {loading ? "در حال ارسال..." : "ارسال پیام"}
-              </button>
-              <Link href="/" className="btn-frame btn-light">
-                بازگشت به خانه
-              </Link>
-            </div>
-          </form>
+                {status.msg}
+              </div>
+            )}
+
+            <form onSubmit={onSubmit} className="flex flex-col gap-4 h-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-4">
+                <div>
+                  <label className="block text-sm text-text mb-5">
+                    نام و نام‌خانوادگی
+                  </label>
+                  <input
+                    name="name"
+                    type="text"
+                    required
+                    className="w-full rounded-xl px-3 py-2 outline-none
+                  border border-navbar-bg/40 bg-white/90
+                  focus:ring-2 focus:ring-navbar-bg/40"
+                    placeholder="محمد قاسمی"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-text mb-5">ایمیل</label>
+                  <input
+                    name="email"
+                    type="email"
+                    dir="ltr"
+                    required
+                    className="w-full rounded-xl px-3 py-2 outline-none
+                  border border-navbar-bg/40 bg-white/90
+                  focus:ring-2 focus:ring-navbar-bg/40"
+                    placeholder="example@email.com"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-4">
+                <div>
+                  <label className="block text-sm text-text mb-5">تلفن</label>
+                  <input
+                    name="phone"
+                    type="tel"
+                    dir="ltr"
+                    className="w-full rounded-xl px-3 py-2 outline-none
+                  border border-navbar-bg/40 bg-white/90
+                  focus:ring-2 focus:ring-navbar-bg/40"
+                    placeholder="0912xxxxxxx"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-text mb-5">موضوع</label>
+                  <input
+                    name="subject"
+                    type="text"
+                    className="w-full rounded-xl px-3 py-2 outline-none
+                  border border-navbar-bg/40 bg-white/90
+                  focus:ring-2 focus:ring-navbar-bg/40"
+                    placeholder="موضوع پیام"
+                  />
+                </div>
+              </div>
+
+              <div className="flex-1 min-h-0 flex flex-col">
+                <label className="block text-sm text-text mb-5">متن پیام</label>
+                <textarea
+                  name="message"
+                  rows={5}
+                  required
+                  className="w-full rounded-xl px-3 py-2 outline-none
+                  border border-navbar-bg/40 bg-white/90
+                  focus:ring-2 focus:ring-navbar-bg/40
+                  resize-none flex-1 min-h-0"
+                  placeholder="سلام... "
+                />
+              </div>
+
+              <div className="mt-4 flex items-center justify-center gap-4">
+                <Link href="/" className="btn-frame btn-dark">
+                  بازگشت به خانه
+                </Link>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-frame btn-accent disabled:opacity-60
+                  disabled:cursor-none hover:cursor-pointer"
+                >
+                  {loading ? "در حال ارسال..." : "ارسال پیام"}
+                </button>
+              </div>
+            </form>
+          </div>
         </section>
       </section>
 
       {/* Map */}
-      <section
-        className="mt-6 rounded-2xl overflow-hidden
-        border border-white/30 shadow-md bg-white/70 backdrop-blur-md"
-      >
-        <div className="aspect-[16/9]">
-          <iframe
-            title="map"
-            className="w-full h-full"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d337.68864414401844!2d51.398977205505076!3d35.75655921264343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2suk!4v1760302633624!5m2!1sen!2suk"
-          />
+      <section className="mt-10 mb-10">
+        <div className="glass-surface">
+          <div className="soft-shine" />
+          <div className="glass-ring" />
+          <div className="aspect-[16/9]">
+            <iframe
+              title="map"
+              className="w-full h-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d337.68864414401844!2d51.398977205505076!3d35.75655921264343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2suk!4v1760302633624!5m2!1sen!2suk"
+            />
+          </div>
         </div>
       </section>
     </main>

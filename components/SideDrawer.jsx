@@ -2,80 +2,98 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
   { href: "/", label: "خانه" },
   { href: "/products", label: "محصولات" },
-  { href: "/blogs", label: "مقالات و پژوهش‌ها" },
   { href: "/devices", label: "دستگاه‌ها و تجهیزات" },
-  // { href: "/terms", label: "قوانین و شرایط" },
   { href: "/about", label: "درباره ما" },
   { href: "/contact", label: "تماس با ما" },
-  // { href: "/privacy", label: "حریم خصوصی" },
 ];
 
 export default function SideDrawer({ isOpen, onClose }) {
   const pathname = usePathname();
 
   return (
-    <>
-      {/* Overlay Layer */}
+    <AnimatePresence>
       {isOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"
-        />
-      )}
+        <>
+          {/* Overlay Layer */}
+          <motion.div
+            onClick={onClose}
+            className="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          />
 
-      {/* Drawer Bar */}
-      <div
-        className={`fixed top-0 right-0 z-[60] h-full w-64
-          bg-white/95 backdrop-blur-xl shadow-xl
-          transform transition-transform duration-500 ease-in-out
-          ${isOpen ? "translate-x-0" : "translate-x-full"}`}
-      >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 grid h-9 w-9 place-items-center
-                    rounded-full text-red-600
-                    hover:bg-red-100/80 hover:shadow-md hover:shadow-red-700/40
-                    transition-all duration-300
-                    cursor-pointer"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
+          {/* Drawer Container */}
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 250 }}
+            className="fixed top-0 right-0 z-[80] h-full w-72
+                       glass-surface overflow-hidden rounded-l-3xl
+                       border-r-0"
           >
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
+            {/* Drawer content */}
+            <div className="relative z-10 flex h-full flex-col">
+              {/* Header + Close Button */}
+              <div className="flex items-center justify-between p-5 border-b border-white/30">
+                <h3 className="text-lg font-bold text-heading">منو</h3>
+                <button
+                  onClick={onClose}
+                  className="grid h-9 w-9 place-items-center rounded-full text-red-600
+                             hover:bg-red-100/70 hover:shadow-md hover:shadow-red-700/40
+                             transition-all duration-300 cursor-pointer"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 6l12 12M18 6L6 18"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
 
-        {/* Menu Links */}
-        <nav className="mt-16">
-          <div className="drawer-group">
-            {links.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={onClose}
-                className="drawer-link"
-                data-active={pathname === href}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      </div>
-    </>
+              {/* Links */}
+              <nav className="flex-1 overflow-y-auto mt-4">
+                <div className="drawer-group">
+                  {links.map(({ href, label }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={onClose}
+                      className="drawer-link"
+                      data-active={pathname === href}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+
+              {/* Footer Section */}
+              <div className="p-6 border-t border-white/30 text-sm text-sidebar-text/80">
+                <p>© 2025 توسعه مواد پیشرفته سیمرغ</p>
+                <p className="mt-1 text-xs text-sidebar-text/60">
+                  تمام حقوق محفوظ است.
+                </p>
+              </div>
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
   );
 }

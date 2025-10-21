@@ -24,17 +24,24 @@ export default function Navbar() {
 
   return (
     <>
+      <SideDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
       <nav
         className={`
           sticky top-5 z-50 mx-auto w-[95%]
-          flex items-center rounded-2xl p-4 gap-4
+          flex items-center rounded-full p-4 gap-4
           transition-all duration-300
+          glass-surface 
           ${
             scrolled
               ? "bg-navbar-bg/60 backdrop-blur-2xl shadow-xl"
               : "bg-navbar-bg backdrop-blur-md shadow-lg"
           }`}
       >
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[inherit]
+          ring-3 ring-inset ring-white/70
+          [mask-image:linear-gradient(to_bottom,rgba(0,0,0,.6),rgba(0,0,0,.25)40%,transparent)]"
+        />
         {/* Menu Bar Button */}
         <button
           onClick={() => setMenuOpen(true)}
@@ -78,7 +85,7 @@ export default function Navbar() {
           {/* Phone Number */}
           <a
             href="tel:021-88053068"
-            className="navbar-icon px-3 py-2 rounded-xl flex items-center gap-2"
+            className="navbar-icon px-3 py-2 rounded-full flex items-center gap-2"
           >
             <span className="font-medium hidden sm:inline">021-88053068</span>
             <svg
@@ -159,7 +166,6 @@ export default function Navbar() {
           </form>
         </div>
       </nav>
-      <SideDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

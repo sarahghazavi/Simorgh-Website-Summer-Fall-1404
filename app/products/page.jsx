@@ -7,7 +7,7 @@ export default function ProductsPage() {
   return (
     <section className="mx-auto w-[95%] py-8">
       <h1 className="mb-10 text-2xl font-bold text-heading">محصولات</h1>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {products.map((p) => (
           <ProductCard key={p.id} {...p} />
         ))}

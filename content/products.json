@@ -1,18 +1,26 @@
 [
     {
         "id": 1,
-        "slug": "light-composite-a",
-        "title": "کامپوزیت سبک سری A",
-        "explanation": "وزن کم، استحکام بالا؛ مناسب سازه‌های سبک",
-        "price": 1200000,
-        "image": "/images/products/light-composite-a.jpg"
+        "slug": "catabox-101",
+        "title": "کاتاباکس قطر ۱۰۱",
+        "explanation": "کاتاباکس قطر ۱۰۱",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
     },
     {
         "id": 2,
-        "slug": "anticorrosion-coat-x",
-        "title": "پوشش ضدخوردگی X",
-        "explanation": "محافظت طولانی‌مدت در محیط‌های خورنده",
-        "price": 5000000,
-        "image": "/images/products/anticorrosion-coat-x.jpg"
+        "slug": "catabox-97",
+        "title": "کاتاباکس قطر ۹۷",
+        "explanation": "کاتاباکس قطر ۹۷",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
+    },
+    {
+        "id": 3,
+        "slug": "catabox-118",
+        "title": "کاتاباکس قطر ۱۱۸",
+        "explanation": "کاتاباکس قطر ۱۱۸",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
     }
 ]

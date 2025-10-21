@@ -6,9 +6,11 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative mx-auto mt-12 mb-6 w-[95%] rounded-3xl
-                bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden"
+      className="relative mx-auto mt-12 mb-6 w-[95%] rounded-4xl
+                bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden
+                glass-surface p-8"
     >
+      <div className="glass-ring ring-4" />
       {/* Feather Symbol */}
       <div className="pointer-events-none absolute -left-15 bottom-6">
         <Image
@@ -20,9 +22,9 @@ export default function Footer() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 py-6 md:grid-cols-5 md:py-8">
+      <div className="grid grid-cols-1 gap-4 py-6 md:[grid-template-columns:15%_20%_25%_35%] md:py-8">
         {/* 1. Logo */}
-        <div className="justify-self-end">
+        <div>
           <Image
             src="/images/logo-full.png"
             alt="simurgh logo"
@@ -34,18 +36,18 @@ export default function Footer() {
 
         {/* 2. Brand Name */}
         <div>
-          <h3 className="text-footer-heading font-bold">
+          <h3 className="text-footer-heading font-bold mb-4">
             توسعه مواد پیشرفته سیمرغ
           </h3>
-          <p className="mt-2 text-sm leading-7 text-footer-text/70">
+          <p className="text-sm leading-7 text-footer-text/85 text-justify">
             پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته
           </p>
         </div>
 
         {/* 3. Quick Access Links */}
-        <nav>
-          <h4 className="mb-3 text-footer-heading font-bold">دسترسی سریع</h4>
-          <ul className="space-y-3 mt-1">
+        <nav className="mr-8">
+          <h4 className="text-footer-heading font-bold mb-4">دسترسی سریع</h4>
+          <ul className="space-y-3">
             <li>
               <Link href="/" className="footer-link">
                 خانه
@@ -57,13 +59,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/blogs" className="footer-link">
-                مقالات و پژوهش‌ها
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="footer-link">
-                قوانین و شرایط
+              <Link href="/devices" className="footer-link">
+                دستگاه‌ها و تجهیزات
               </Link>
             </li>
             <li>
@@ -81,10 +78,10 @@ export default function Footer() {
 
         {/* 4. Contact */}
         <div>
-          <h4 className="mb-3 text-footer-heading font-bold">ارتباط با ما</h4>
-          <ul className="space-y-3 text-footer-heading">
+          <h4 className="text-footer-heading font-bold mb-4">ارتباط با ما</h4>
+          <ul className="space-y-4 text-footer-heading">
             {/* Phone */}
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-5">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
                 bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
@@ -105,7 +102,7 @@ export default function Footer() {
             </li>
 
             {/* Email */}
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-5">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
                bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
@@ -136,7 +133,7 @@ export default function Footer() {
             </li>
 
             {/* Address */}
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-5">
               <div
                 className="grid h-9 w-9 place-items-center rounded-full
                 bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
@@ -160,7 +157,7 @@ export default function Footer() {
               </div>
               <a
                 href="https://maps.app.goo.gl/oMPzSHADwCWBruuk9"
-                className="footer-link break-words"
+                className="footer-link break-words text-justify"
               >
                 تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳،
                 طبقه ۹
@@ -168,10 +165,21 @@ export default function Footer() {
             </li>
           </ul>
         </div>
+      </div>
 
-        {/* 5. Social */}
-        <div className="mr-2">
-          <h4 className="mb-3 text-footer-heading font-bold">
+      {/* Bottom Bar */}
+      <div
+        className="flex flex-col-reverse items-center justify-between px-6 py-3
+        text-sm md:flex-row
+        border-t border-white/30 text-footer-text/80"
+      >
+        <span className="pr-7">
+          © {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.
+        </span>
+
+        {/* Social */}
+        <div className="flex items-center">
+          <h4 className="text-footer-heading font-bold ml-5">
             شبکه‌های اجتماعی
           </h4>
           <div className="flex items-center gap-4">
@@ -265,25 +273,6 @@ export default function Footer() {
             </a>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div
-        className="flex flex-col-reverse items-center justify-between px-6 py-3
-        gap-3 text-sm md:flex-row
-        border-t border-white/30 text-footer-text/80"
-      >
-        <span className="pr-7">
-          © {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.
-        </span>
-        {/* <div className="flex items-center gap-3">
-          <Link href="/privacy" className="footer-link">
-            حریم خصوصی
-          </Link>
-          <Link href="/terms" className="footer-link">
-            قوانین و شرایط
-          </Link>
-        </div> */}
       </div>
     </footer>
   );

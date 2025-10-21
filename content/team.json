@@ -8,25 +8,21 @@
     {
         "name": "دکتر مهران رضایی",
         "role": "رییس هیئت مدیره و معاونت تحقیق توسعه و کیفیت",
-        "image": "/images/team/rezaei.jpg",
         "isLead": false
     },
     {
         "name": "دکتر قاسم کساییان",
         "role": "عضو هیئت مدیره",
-        "image": "/images/team/kasaeiian.jpg",
         "isLead": false
     },
     {
         "name": "مهندس ملیحه خرم باقری",
         "role": "عضو هیئت مدیره و معاونت اجرایی",
-        "image": "/images/team/khorrambagheri.jpg",
         "isLead": false
     },
     {
         "name": "مهندس علیرضا گلدار",
         "role": "عضو هیئت مدیره",
-        "image": "/images/team/goldar.jpg",
         "isLead": false
     }
 ]
