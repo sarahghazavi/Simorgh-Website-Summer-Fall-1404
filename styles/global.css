@@ -204,6 +204,7 @@ body::after {
     @apply p-2 rounded-full cursor-pointer focus-visible:outline-none
     text-footer-text
     hover:text-white hover:shadow-md hover:shadow-black/40
+    transform hover:scale-110
     transition-all duration-300;
   }
 

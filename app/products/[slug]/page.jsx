@@ -11,6 +11,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
+export async function generateStaticParams() {
+  return products.map((product) => ({
+    slug: product.slug,
+  }));
+}
+
 export default function ProductDetail({ params }) {
   const product = products.find((p) => p.slug === params.slug);
 

@@ -1,19 +1,26 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "@node_modules/next/image";
 import Link from "next/link";
 import SideDrawer from "./SideDrawer";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const searchRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleClickOutside = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setSearchOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const onSubmit = (e) => {
@@ -26,16 +33,9 @@ export default function Navbar() {
     <>
       <SideDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
       <nav
-        className={`
-          sticky top-5 z-50 mx-auto w-[95%]
-          flex items-center rounded-full p-4 gap-4
-          transition-all duration-300
-          glass-surface 
-          ${
-            scrolled
-              ? "bg-navbar-bg/60 backdrop-blur-2xl shadow-xl"
-              : "bg-navbar-bg backdrop-blur-md shadow-lg"
-          }`}
+        className="sticky top-3 sm:top-5 z-50 mx-auto w-[95%] flex items-center
+        rounded-full p-4 gap-4 glass-surface bg-navbar-bg/80 backdrop-blur-lg"
+        role="navigation"
       >
         <div
           className="pointer-events-none absolute inset-0 rounded-[inherit]
@@ -45,7 +45,8 @@ export default function Navbar() {
         {/* Menu Bar Button */}
         <button
           onClick={() => setMenuOpen(true)}
-          className="navbar-icon p-2 rounded-full cursor-pointer"
+          aria-label="Open main menu"
+          className="navbar-icon p-2 rounded-full cursor-pointer "
         >
           <svg
             width="22"
@@ -85,9 +86,9 @@ export default function Navbar() {
           {/* Phone Number */}
           <a
             href="tel:021-88053068"
-            className="navbar-icon px-3 py-2 rounded-full flex items-center gap-2"
+            className="navbar-icon p-2 rounded-full flex items-center justify-center sm:gap-2"
           >
-            <span className="font-medium hidden sm:inline">021-88053068</span>
+            <span className="hidden sm:inline font-medium">021-88053068</span>
             <svg
               width="18"
               height="18"
@@ -105,8 +106,9 @@ export default function Navbar() {
             </svg>
           </a>
 
-          {/* Search Icon & Search Bar */}
+          {/* Search Icon & Search Bar
           <form
+            ref={searchRef}
             onSubmit={onSubmit}
             className={`
               flex items-center overflow-hidden rounded-full
@@ -118,6 +120,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
+              aria-label="Open search bar"
               className="grid h-10 w-10 place-items-center
               text-btn-accent-bg cursor-pointer"
             >
@@ -155,6 +158,7 @@ export default function Navbar() {
             {searchOpen && (
               <button
                 type="submit"
+                aria-label="Submit search"
                 className="hidden md:block rounded-full px-3 py-1
                 bg-navbar-search-submit/80 text-white 
                 hover:bg-navbar-search-submit cursor-pointer
@@ -163,7 +167,7 @@ export default function Navbar() {
                 جستجو
               </button>
             )}
-          </form>
+          </form> */}
         </div>
       </nav>
     </>
