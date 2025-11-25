@@ -1,5 +1,5 @@
 import Link from "next/link";
-import products from "@/content/products.json";
+import products from "@/content/productsfa.json";
 import ProductCard from "@components/ProductCard";
 
 export const metadata = {

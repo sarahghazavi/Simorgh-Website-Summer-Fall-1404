@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Eng. Amir Hooman Karimi Vasiq",
+        "role": "Chief Executive Officer (CEO) & Vice Chairman of the Board",
+        "isLead": false
+    },
+    {
+        "name": "Dr. Mehran Rezaei",
+        "role": "Chairman of the Board & Vice President of R&D and Quality",
+        "isLead": true
+    },
+    {
+        "name": "Dr. Ghasem Kasaeian",
+        "role": "Board Member",
+        "isLead": false
+    },
+    {
+        "name": "Eng. Maliheh Khorram Bagheri",
+        "role": "Board Member & Executive Vice President",
+        "isLead": false
+    },
+    {
+        "name": "Eng. Alireza Goldar",
+        "role": "Board Member",
+        "isLead": false
+    }
+]

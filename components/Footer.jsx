@@ -1,15 +1,60 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const pathname = usePathname();
+  const isEnglish = pathname?.startsWith("/en");
+
+  const labelsFa = {
+    ariaLabel: "پاورقی سایت توسعه مواد پیشرفته سیمرغ",
+    brand: "توسعه مواد پیشرفته سیمرغ",
+    slogan: "پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته",
+    quickAccess: "دسترسی سریع",
+    contactHeading: "ارتباط با ما",
+    socialHeading: "شبکه‌های اجتماعی",
+    home: "خانه",
+    products: "محصولات",
+    devices: "دستگاه‌ها و تجهیزات",
+    about: "درباره ما",
+    contactMenu: "تماس با ما",
+    address: "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳، طبقه ۹",
+    copyrightSuffix: "همه حقوق محفوظ است.",
+  };
+
+  const labelsEn = {
+    ariaLabel: "Footer of Simurgh Advanced Materials website",
+    brand: "Simurgh Advanced Materials",
+    slogan:
+      "Research, development, and delivery of products and services in advanced materials.",
+    quickAccess: "Quick links",
+    contactHeading: "Contact us",
+    socialHeading: "Social media",
+    home: "Home",
+    products: "Products",
+    devices: "Devices & Equipment",
+    about: "About us",
+    contactMenu: "Contact",
+    address: "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahaei, Vanak, Tehran, Iran",
+    copyrightSuffix: "All rights reserved.",
+  };
+
+  const L = isEnglish ? labelsEn : labelsFa;
+
+  const homeHref = isEnglish ? "/en" : "/";
+  const productsHref = isEnglish ? "/en/products" : "/products";
+  const devicesHref = isEnglish ? "/en/devices" : "/devices";
+  const aboutHref = isEnglish ? "/en/about" : "/about";
+  const contactHref = isEnglish ? "/en/contact" : "/contact";
 
   return (
     <footer
-      className="relative mx-auto mt-12 mb-6 w-[95%] rounded-4xl
-                bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden
-                glass-surface p-8"
-      aria-label="پاورقی سایت توسعه مواد پیشرفته سیمرغ"
+      className="relative mx-auto mt-12 mb-6 w-[95%] rounded-4xl p-8
+      bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden glass-surface"
+      aria-label={L.ariaLabel} dir={isEnglish ? "ltr" : "rtl"} lang={isEnglish ? "en" : "fa"}
     >
       <div className="glass-ring ring-4" />
       {/* Feather Symbol */}
@@ -28,14 +73,14 @@ export default function Footer() {
       </div>
 
       <div
-        className="grid grid-cols-1 gap-y-8 py-6 gap-4
+        className="grid grid-cols-1 gap-y-8 gap-4 py-6
         md:[grid-template-columns:15%_18%_2%_20%_2%_35%] md:py-8"
       >
         {/* 1. Logo */}
-        <div className="flex justify-center items-center">
+        <div className="flex items-center justify-center">
           <Image
             src="/images/logo-full.png"
-            alt="simurgh logo"
+            alt="Simurgh logo"
             width={180}
             height={80}
             className="object-contain"
@@ -43,45 +88,33 @@ export default function Footer() {
         </div>
 
         {/* 2. Brand Name */}
-        <div>
-          <h3 className="text-footer-heading font-bold mb-4">
-            توسعه مواد پیشرفته سیمرغ
-          </h3>
-          <p className="text-sm leading-7 text-footer-text/85 text-justify">
-            پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته
+        <div className={isEnglish ? "" : "text-right"}>
+          <h3 className="mb-4 text-footer-heading font-bold">{L.brand}</h3>
+          <p className={"text-footer-heading " + (isEnglish ? "text-left" : "text-justify")}>
+            {L.slogan}
           </p>
         </div>
 
         <div />
 
         {/* 3. Quick Access Links */}
-        <nav>
-          <h4 className="text-footer-heading font-bold mb-4">دسترسی سریع</h4>
+        <nav className={isEnglish ? "" : "text-right"}>
+          <h4 className="mb-4 text-footer-heading font-bold">{L.quickAccess}</h4>
           <ul className="space-y-3">
             <li>
-              <Link href="/" className="footer-link">
-                خانه
-              </Link>
+              <Link href={homeHref} className="footer-link">{L.home}</Link>
             </li>
             <li>
-              <Link href="/products" className="footer-link">
-                محصولات
-              </Link>
+              <Link href={productsHref} className="footer-link">{L.products}</Link>
             </li>
             <li>
-              <Link href="/devices" className="footer-link">
-                دستگاه‌ها و تجهیزات
-              </Link>
+              <Link href={devicesHref} className="footer-link">{L.devices}</Link>
             </li>
             <li>
-              <Link href="/about" className="footer-link">
-                درباره ما
-              </Link>
+              <Link href={aboutHref} className="footer-link">{L.about}</Link>
             </li>
             <li>
-              <Link href="/contact" className="footer-link">
-                تماس با ما
-              </Link>
+              <Link href={contactHref} className="footer-link">{L.contactMenu}</Link>
             </li>
           </ul>
         </nav>
@@ -89,14 +122,14 @@ export default function Footer() {
         <div />
 
         {/* 4. Contact */}
-        <div>
-          <h4 className="text-footer-heading font-bold mb-4">ارتباط با ما</h4>
+        <div className={isEnglish ? "" : "text-right"}>
+          <h4 className="mb-4 text-footer-heading font-bold">{L.contactHeading}</h4>
           <ul className="space-y-4 text-footer-heading">
             {/* Phone */}
             <li className="flex items-center gap-5">
               <div
-                className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
+                className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full
+                bg-white/80 text-footer-icon-text shadow-md"
               >
                 <svg
                   width="18"
@@ -122,8 +155,8 @@ export default function Footer() {
             {/* Email */}
             <li className="flex items-center gap-5">
               <div
-                className="grid h-9 w-9 place-items-center rounded-full
-               bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
+                className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full
+                bg-white/80 text-footer-icon-text shadow-md"
               >
                 <svg
                   width="18"
@@ -159,8 +192,8 @@ export default function Footer() {
             {/* Address */}
             <li className="flex items-center gap-5">
               <div
-                className="grid h-9 w-9 place-items-center rounded-full
-                bg-white/80 text-footer-icon-text shadow-md shrink-0 mt-1"
+                className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full
+                bg-white/80 text-footer-icon-text shadow-md"
               >
                 <svg
                   width="18"
@@ -189,8 +222,7 @@ export default function Footer() {
                 href="https://maps.app.goo.gl/oMPzSHADwCWBruuk9"
                 className="footer-link break-words text-justify"
               >
-                تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳،
-                طبقه ۹
+                {L.address}
               </a>
             </li>
           </ul>
@@ -205,7 +237,7 @@ export default function Footer() {
       >
         {/* Social */}
         <div className="flex flex-col items-center gap-3 md:flex-row md:gap-4">
-          <h4 className="text-footer-heading font-bold">شبکه‌های اجتماعی</h4>
+          <h4 className="text-footer-heading font-bold">{L.socialHeading}</h4>
           <div className="flex items-center gap-4">
             {/* Telegram */}
             <a
@@ -301,8 +333,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <span className="text-center md:text-right">
-          © {year} توسعه مواد پیشرفته سیمرغ — همه حقوق محفوظ است.
+        <span
+          className={"text-center " + (isEnglish ? "md:text-left" : "md:text-right")}>
+          {isEnglish
+            ? `© ${year} ${labelsEn.brand} — ${labelsEn.copyrightSuffix}`
+            : `© ${year} ${labelsFa.brand} — ${labelsFa.copyrightSuffix}`}
         </span>
       </div>
     </footer>

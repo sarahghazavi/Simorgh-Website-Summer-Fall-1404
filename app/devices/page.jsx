@@ -1,5 +1,5 @@
 import Image from "next/image";
-import devices from "@/content/devices.json";
+import devices from "@/content/devicesfa.json";
 
 export const metadata = {
   title: "توسعه مواد پیشرفته سیمرغ | دستگاه‌ها و تجهیزات",
@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function Devices() {
   return (
-    <main className="mx-auto w-[95%] py-8">
+    <main className="mx-auto w-[95%] py-8" dir="rtl" lang="en">
       {/* Hero */}
       <section className="mt-10 mb-10">
         <div className="glass-surface p-10">

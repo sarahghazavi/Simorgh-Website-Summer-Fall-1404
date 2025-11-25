@@ -1,4 +1,4 @@
-import products from "@/content/products.json";
+import products from "@/content/productsfa.json";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -22,7 +22,7 @@ export default function ProductDetail({ params }) {
 
   if (!product) {
     return (
-      <section className="mx-auto w-[95%] py-10 text-center text-text">
+      <section className="mx-auto w-[95%] py-10 text-center text-text" dir="rtl" lang="fa">
         <h1 className="text-2xl font-bold text-heading mb-6">محصول یافت نشد</h1>
         <Link href="/products" className="btn-frame btn-light">
           بازگشت به محصولات
@@ -32,7 +32,7 @@ export default function ProductDetail({ params }) {
   }
 
   return (
-    <section className="mx-auto w-[95%] max-w-5xl py-10">
+    <section className="mx-auto w-[95%] max-w-5xl py-10" dir="rtl" lang="fa">
       <div
         className="relative glass-surface overflow-hidden rounded-3xl
         shadow-xl backdrop-blur-2xl p-7"

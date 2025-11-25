@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "slug": "catabox-101",
+        "title": "Catabox Diameter 101",
+        "explanation": "Catalytic converter housing (Catabox) – 101 mm diameter",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
+    },
+    {
+        "id": 2,
+        "slug": "catabox-97",
+        "title": "Catabox Diameter 97",
+        "explanation": "Catalytic converter housing (Catabox) – 97 mm diameter",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
+    },
+    {
+        "id": 3,
+        "slug": "catabox-118",
+        "title": "Catabox Diameter 118",
+        "explanation": "Catalytic converter housing (Catabox) – 118 mm diameter",
+        "price": 0,
+        "image": "/images/products/catabox.jpg"
+    }
+]

@@ -1,11 +1,11 @@
-import products from "@/content/products.json";
+import products from "@/content/productsfa.json";
 import ProductCard from "@/components/ProductCard";
 
 export const metadata = { title: "تولید مواد پیشرفته سیمرغ | محصولات" };
 
-export default function ProductsPage() {
+export default function Products() {
   return (
-    <section className="mx-auto w-[95%] py-8">
+    <section className="mx-auto w-[95%] py-8" dir="rtl" lang="fa">
       <h1 className="mb-10 text-2xl font-bold text-heading">محصولات</h1>
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {products.map((p) => (

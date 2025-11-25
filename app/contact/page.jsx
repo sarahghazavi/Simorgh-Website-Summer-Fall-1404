@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-export default function ContactPage() {
+export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="mx-auto w-[95%] py-8">
+    <main className="mx-auto w-[95%] py-8" dir="rtl" lang="fa">
       {/* Hero */}
       <section className="mt-10 mb-10">
         <div className="glass-surface">
@@ -224,7 +224,7 @@ export default function ContactPage() {
             <a href="tel:021-88053068-69" className="btn-frame btn-dark">
               تماس تلفنی
             </a>
-            <a href="mailto:info@simorgh.ir" className="btn-frame btn-accent">
+            <a href="mailto:info@simurghchem.com" className="btn-frame btn-accent">
               ارسال ایمیل
             </a>
           </div>

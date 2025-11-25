@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function ProductCard({
   slug,
@@ -8,6 +11,38 @@ export default function ProductCard({
   price,
   image,
 }) {
+  const pathname = usePathname();
+  const isEnglish = pathname?.startsWith("/en");
+
+  const labelsFa = {
+    noImage: "تصویر موجود نیست",
+    priceLabel: "قیمت",
+    currency: "تومان",
+    viewLabel: "مشاهده محصول",
+  };
+
+  const labelsEn = {
+    noImage: "Image not found",
+    priceLabel: "Price",
+    currency: "Toman",
+    viewLabel: "View product",
+  };
+
+  const L = isEnglish ? labelsEn : labelsFa;
+
+  const productHref = isEnglish
+    ? `/en/products/${slug}`
+    : `/products/${slug}`;
+
+  const formatPrice = (value) => {
+    if (value == null) return "";
+    const num = Number(value);
+    if (Number.isNaN(num)) return "";
+    return isEnglish
+      ? num.toLocaleString("en-US")
+      : num.toLocaleString("fa-IR");
+  };
+
   return (
     <div
       className="relative overflow-hidden rounded-3xl
@@ -16,11 +51,13 @@ export default function ProductCard({
       hover:shadow-[0_12px_45px_-10px_rgba(0,0,0,0.55)]
       hover:scale-[1.02] hover:bg-white/55 group
       transition-all duration-300"
+      dir={isEnglish ? "ltr" : "rtl"}
+      lang={isEnglish ? "en" : "fa"}
     >
       <div className="glass-ring" />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col h-full">
+      <div className="relative z-10 flex h-full flex-col">
         {/* Image */}
         <div
           className="relative aspect-[16/9] w-full flex items-center justify-center 
@@ -37,7 +74,7 @@ export default function ProductCard({
             />
           ) : (
             <div className="absolute inset-0 grid place-items-center text-icon-text/60">
-              تصویر موجود نیست
+              {L.noImage}
             </div>
           )}
         </div>
@@ -47,7 +84,7 @@ export default function ProductCard({
           <div>
             {/* Title */}
             <Link
-              href={`/products/${slug}`}
+              href={productHref}
               className="block mb-3 text-lg font-bold text-heading
               hover:text-heading-hover transition-colors duration-300"
             >
@@ -66,16 +103,16 @@ export default function ProductCard({
           <div className="mt-5 flex items-center justify-between text-sm">
             {price != null && (
               <div className="text-text/70">
-                قیمت:{" "}
+                {L.priceLabel}:{" "}
                 <span className="font-semibold text-heading">
-                  {Number(price).toLocaleString("fa-IR")}
+                  {formatPrice(price)}
                 </span>{" "}
-                تومان
+                {L.currency}
               </div>
             )}
 
             <Link
-              href={`/products/${slug}`}
+              href={productHref}
               className="inline-flex items-center gap-1 text-btn-accent-bg
               hover:text-btn-accent-bg-hover transition-all duration-300 group"
             >
@@ -83,7 +120,7 @@ export default function ProductCard({
                 className="border-b border-transparent group-hover:border-current
                 transition-all duration-300"
               >
-                مشاهده محصول
+                {L.viewLabel}
               </span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"

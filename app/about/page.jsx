@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TeamCard from "@components/TeamCard";
-import team from "@/content/team.json";
+import team from "@/content/teamfa.json";
 
 export const metadata = {
   title: "توسعه مواد پیشرفته سیمرغ | درباره ما",
@@ -12,13 +12,7 @@ export default function About() {
       title: "تاسیس بر پایه اجماع نخبگان",
       desc: "همکاری متخصصان با سابقه در نفت، گاز، پتروشیمی، فولاد و خودروسازی",
       icon: (
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 -1 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="26" height="26" viewBox="0 -1 24 24" fill="none">
           <path
             d="M3 9l9-4 9 4-9 4-9-4Z"
             stroke="currentColor"
@@ -62,13 +56,7 @@ export default function About() {
       title: "ظرفیت و همکاری خودرویی",
       desc: "تولید ۴۵۰٬۰۰۰ کاتالیست خودرو در سال و همکاری با خودروسازان بزرگ",
       icon: (
-        <svg
-          width="27"
-          height="27"
-          viewBox="0 2 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="27" height="27" viewBox="0 2 24 24" fill="none">
           <path
             d="M5 14l2-5h10l2 5v3H5v-3Z"
             stroke="currentColor"
@@ -95,7 +83,7 @@ export default function About() {
   ];
 
   return (
-    <main className="mx-auto ww-[95%] py-8">
+    <main className="mx-auto w-[95%] py-8">
       {/* Hero */}
       <section className="mt-10 mb-10">
         <div className="glass-surface">
@@ -103,19 +91,16 @@ export default function About() {
           <div className="glass-ring" />
           <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-2 p-10">
             <div>
-              <h1
-                className="mb-3 text-[36px] md:text-[46px] font-extrabold leading-[1.2]
-              text-heading"
-              >
+              <h1 className="mb-3 text-[36px] md:text-[46px] font-extrabold leading-[1.2] text-heading">
                 درباره‌ی سیمرغ
               </h1>
 
               <p className="text-text/85 leading-8 text-justify">
                 توسعه مواد پیشرفته سیمرغ ثمره‌ی همکاری استادان و مدیران باسابقه
-                در نفت، گاز، پتروشیمی، فولاد و خودروسازی است.
+                در حوزه‌های نفت، گاز، پتروشیمی، فولاد و خودروسازی است.
                 <br />
                 با اتکا به تجربه‌های عمیق مدیریتی و تحقیق و توسعه، امروز تمرکز
-                ما بر ارتقای کیفیت کاتالیست‌های خودرویی، بهره‌وری تولید و همکاری
+                ما بر ارتقای کیفیت کاتالیست‌های خودرویی، افزایش بهره‌وری تولید و همکاری
                 نزدیک با خودروسازان بزرگ کشور است.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -221,6 +206,7 @@ export default function About() {
               role={m.role}
               image={m.image}
               isLead={m.isLead}
+              fa={true}
             />
           ))}
         </div>

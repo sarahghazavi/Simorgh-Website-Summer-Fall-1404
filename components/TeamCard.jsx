@@ -1,6 +1,14 @@
-import Image from "next/image";
+"use client";
 
-export default function ProductCard({ name, role, image, isLead = false }) {
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+
+export default function TeamCard({ name, role, image, isLead = false }) {
+  const pathname = usePathname();
+  const isEnglish = pathname?.startsWith("/en");
+
+  const noImageText = isEnglish ? "Image not found" : "تصویر موجود نیست";
+
   return (
     <article
       className={`group relative flex flex-col items-center rounded-2xl overflow-hidden 
@@ -24,8 +32,8 @@ export default function ProductCard({ name, role, image, isLead = false }) {
             sizes="(min-width:1024px) 250px, (min-width:640px) 33vw, 100vw"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center text-image-bg">
-            تصویر موجود نیست
+          <div className="absolute inset-0 grid place-items-center text-image-bg text-sm">
+            {noImageText}
           </div>
         )}
       </div>
