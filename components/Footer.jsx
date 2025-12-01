@@ -4,12 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function Footer() {
-  const year = new Date().getFullYear();
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-  const labelsFa = {
+function detectLang(pathname) {
+  if (!pathname) return "fa";
+  const segments = pathname.split("/");
+  const first = segments[1];
+  if (SUPPORTED_LANGS.includes(first)) return first;
+  return "fa";
+}
+
+function makePath(lang, base) {
+  if (lang === "fa") return base || "/";
+  if (!base || base === "/") return `/${lang}`;
+  return `/${lang}${base}`;
+}
+
+const labels = {
+  fa: {
     ariaLabel: "پاورقی سایت توسعه مواد پیشرفته سیمرغ",
     brand: "توسعه مواد پیشرفته سیمرغ",
     slogan: "پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته",
@@ -21,11 +33,11 @@ export default function Footer() {
     devices: "دستگاه‌ها و تجهیزات",
     about: "درباره ما",
     contactMenu: "تماس با ما",
-    address: "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳، طبقه ۹",
+    address:
+      "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳، طبقه ۹",
     copyrightSuffix: "همه حقوق محفوظ است.",
-  };
-
-  const labelsEn = {
+  },
+  en: {
     ariaLabel: "Footer of Simurgh Advanced Materials website",
     brand: "Simurgh Advanced Materials",
     slogan:
@@ -38,25 +50,52 @@ export default function Footer() {
     devices: "Devices & Equipment",
     about: "About us",
     contactMenu: "Contact",
-    address: "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahaei, Vanak, Tehran, Iran",
+    address:
+      "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahaei, Vanak, Tehran, Iran",
     copyrightSuffix: "All rights reserved.",
-  };
+  },
+  tr: {
+    ariaLabel: "Simurgh İleri Malzemeler web sitesinin altbilgisi",
+    brand: "Simurgh İleri Malzemeler",
+    slogan:
+      "İleri malzemeler alanında araştırma, geliştirme ve ürün/hizmet sunumu.",
+    quickAccess: "Hızlı erişim",
+    contactHeading: "Bizimle iletişime geçin",
+    socialHeading: "Sosyal medya",
+    home: "Ana sayfa",
+    products: "Ürünler",
+    devices: "Cihazlar ve ekipmanlar",
+    about: "Hakkımızda",
+    contactMenu: "İletişim",
+    address:
+      "Bina 150, 3. ve 9. kat, Molla Sadra Caddesi, Şiraz ve Şeyh Bahaei arasında, Vanak, Tahran, İran",
+    copyrightSuffix: "Tüm hakları saklıdır.",
+  },
+};
 
-  const L = isEnglish ? labelsEn : labelsFa;
+export default function Footer() {
+  const year = new Date().getFullYear();
+  const pathname = usePathname() || "/";
+  const currentLang = detectLang(pathname);
+  const L = labels[currentLang] || labels.fa;
+  const isRTL = currentLang === "fa";
 
-  const homeHref = isEnglish ? "/en" : "/";
-  const productsHref = isEnglish ? "/en/products" : "/products";
-  const devicesHref = isEnglish ? "/en/devices" : "/devices";
-  const aboutHref = isEnglish ? "/en/about" : "/about";
-  const contactHref = isEnglish ? "/en/contact" : "/contact";
+  const homeHref = makePath(currentLang, "/");
+  const productsHref = makePath(currentLang, "/products");
+  const devicesHref = makePath(currentLang, "/devices");
+  const aboutHref = makePath(currentLang, "/about");
+  const contactHref = makePath(currentLang, "/contact");
 
   return (
     <footer
       className="relative mx-auto mt-12 mb-6 w-[95%] rounded-4xl p-8
       bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden glass-surface"
-      aria-label={L.ariaLabel} dir={isEnglish ? "ltr" : "rtl"} lang={isEnglish ? "en" : "fa"}
+      aria-label={L.ariaLabel}
+      dir={isRTL ? "rtl" : "ltr"}
+      lang={currentLang}
     >
       <div className="glass-ring ring-4" />
+
       {/* Feather Symbol */}
       <div className="pointer-events-none absolute -left-10 bottom-6 hidden sm:block">
         <Image
@@ -88,9 +127,9 @@ export default function Footer() {
         </div>
 
         {/* 2. Brand Name */}
-        <div className={isEnglish ? "" : "text-right"}>
+        <div className={isRTL ? "text-right" : ""}>
           <h3 className="mb-4 text-footer-heading font-bold">{L.brand}</h3>
-          <p className={"text-footer-heading " + (isEnglish ? "text-left" : "text-justify")}>
+          <p className={"text-footer-heading " + (isRTL ? "text-justify" : "text-left")}>
             {L.slogan}
           </p>
         </div>
@@ -98,7 +137,7 @@ export default function Footer() {
         <div />
 
         {/* 3. Quick Access Links */}
-        <nav className={isEnglish ? "" : "text-right"}>
+        <nav className={isRTL ? "text-right" : ""}>
           <h4 className="mb-4 text-footer-heading font-bold">{L.quickAccess}</h4>
           <ul className="space-y-3">
             <li>
@@ -122,7 +161,7 @@ export default function Footer() {
         <div />
 
         {/* 4. Contact */}
-        <div className={isEnglish ? "" : "text-right"}>
+        <div className={isRTL ? "text-right" : ""}>
           <h4 className="mb-4 text-footer-heading font-bold">{L.contactHeading}</h4>
           <ul className="space-y-4 text-footer-heading">
             {/* Phone */}
@@ -334,10 +373,8 @@ export default function Footer() {
         </div>
 
         <span
-          className={"text-center " + (isEnglish ? "md:text-left" : "md:text-right")}>
-          {isEnglish
-            ? `© ${year} ${labelsEn.brand} — ${labelsEn.copyrightSuffix}`
-            : `© ${year} ${labelsFa.brand} — ${labelsFa.copyrightSuffix}`}
+          className={"text-center " + (isRTL ? "md:text-right" : "md:text-left")}>
+          © {year} {L.brand} — {L.copyrightSuffix}
         </span>
       </div>
     </footer>

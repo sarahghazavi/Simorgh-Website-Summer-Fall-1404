@@ -4,41 +4,72 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
-const linksFa = [
-  { href: "/", label: "خانه" },
-  { href: "/products", label: "محصولات" },
-  { href: "/devices", label: "دستگاه‌ها و تجهیزات" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-];
+const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-const linksEn = [
-  { href: "/en", label: "Home" },
-  { href: "/en/products", label: "Products" },
-  { href: "/en/devices", label: "Devices & Equipment" },
-  { href: "/en/about", label: "About us" },
-  { href: "/en/contact", label: "Contact" },
+function detectLang(pathname) {
+  if (!pathname) return "fa";
+  const segments = pathname.split("/");
+  const first = segments[1];
+  if (SUPPORTED_LANGS.includes(first)) return first;
+  return "fa";
+}
+
+function makePath(lang, basePath) {
+  if (lang === "fa") return basePath || "/";
+  if (!basePath || basePath === "/") return `/${lang}`;
+  return `/${lang}${basePath}`;
+}
+
+const NAV_ITEMS = [
+  {
+    base: "/",
+    labels: { fa: "خانه", en: "Home", tr: "Ana sayfa" },
+  },
+  {
+    base: "/products",
+    labels: { fa: "محصولات", en: "Products", tr: "Ürünler" },
+  },
+  {
+    base: "/devices",
+    labels: { fa: "دستگاه‌ها و تجهیزات", en: "Devices & Equipment", tr: "Cihazlar ve ekipmanlar" },
+  },
+  {
+    base: "/about",
+    labels: { fa: "درباره ما", en: "About us", tr: "Hakkımızda" },
+  },
+  {
+    base: "/contact",
+    labels: { fa: "تماس با ما", en: "Contact", tr: "İletişim" },
+  },
 ];
 
 export default function SideDrawer({ isOpen, onClose }) {
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+  const pathname = usePathname() || "/";
+  const currentLang = detectLang(pathname);
+  const isRTL = currentLang === "fa";
 
-  const links = isEnglish ? linksEn : linksFa;
+  const headerTitle =
+    currentLang === "en" ? "Menu" : currentLang === "tr" ? "Menü" : "منو";
 
-  const headerTitle = isEnglish ? "Menu" : "منو";
-  const footerLine1 = isEnglish
-    ? "© 2025 Simurgh Advanced Materials"
-    : "© 2025 توسعه مواد پیشرفته سیمرغ";
-  const footerLine2 = isEnglish
-    ? "All rights reserved."
-    : "تمام حقوق محفوظ است.";
+  const footerLine1 =
+    currentLang === "en"
+      ? "© 2025 Simurgh Advanced Materials"
+      : currentLang === "tr"
+        ? "© 2025 Simurgh İleri Malzemeler"
+        : "© 2025 توسعه مواد پیشرفته سیمرغ";
 
-  const initialX = isEnglish ? "-100%" : "100%";
-  const exitX = isEnglish ? "-100%" : "100%";
-  const sidePositionClass = isEnglish
-    ? "left-0 rounded-r-3xl"
-    : "right-0 rounded-l-3xl";
+  const footerLine2 =
+    currentLang === "en"
+      ? "All rights reserved."
+      : currentLang === "tr"
+        ? "Tüm hakları saklıdır."
+        : "تمام حقوق محفوظ است.";
+
+  const initialX = isRTL ? "100%" : "-100%";
+  const exitX = initialX;
+  const sidePositionClass = isRTL
+    ? "right-0 rounded-l-3xl"
+    : "left-0 rounded-r-3xl";
 
   return (
     <AnimatePresence>
@@ -60,8 +91,8 @@ export default function SideDrawer({ isOpen, onClose }) {
             exit={{ x: exitX }}
             transition={{ type: "spring", damping: 25, stiffness: 250 }}
             className={`fixed top-0 z-[80] h-full w-72 glass-surface overflow-hidden border-r-0 ${sidePositionClass}`}
-            dir={isEnglish ? "ltr" : "rtl"}
-            lang={isEnglish ? "en" : "fa"}
+            dir={isRTL ? "rtl" : "ltr"}
+            lang={currentLang}
           >
             {/* Drawer content */}
             <div className="relative z-10 flex h-full flex-col">
@@ -94,17 +125,22 @@ export default function SideDrawer({ isOpen, onClose }) {
               {/* Links */}
               <nav className="flex-1 overflow-y-auto mt-4">
                 <div className="drawer-group">
-                  {links.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={onClose}
-                      className="drawer-link"
-                      data-active={pathname === href}
-                    >
-                      {label}
-                    </Link>
-                  ))}
+                  {NAV_ITEMS.map(({ base, labels }) => {
+                    const href = makePath(currentLang, base);
+                    const label = labels[currentLang] || labels.fa;
+                    const isActive = pathname === href;
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={onClose}
+                        className="drawer-link"
+                        data-active={isActive}
+                      >
+                        {label}
+                      </Link>
+                    );
+                  })}
                 </div>
               </nav>
 

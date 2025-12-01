@@ -6,14 +6,50 @@ import Link from "next/link";
 import SideDrawer from "./SideDrawer";
 import { usePathname } from "next/navigation";
 
+const SUPPORTED_LANGS = ["fa", "en", "tr"];
+
+function detectLang(pathname) {
+  if (!pathname) return "fa";
+  const segments = pathname.split("/");
+  const first = segments[1];
+  if (SUPPORTED_LANGS.includes(first)) {
+    return first;
+  }
+  return "fa";
+}
+
+function stripLang(pathname) {
+  if (!pathname) return "/";
+  const segments = pathname.split("/");
+  const first = segments[1];
+  if (SUPPORTED_LANGS.includes(first)) {
+    const rest = "/" + segments.slice(2).join("/");
+    return rest === "//" ? "/" : rest || "/";
+  }
+  return pathname || "/";
+}
+
+function makePath(lang, basePath) {
+  if (lang === "fa") {
+    return basePath || "/";
+  }
+  if (!basePath || basePath === "/") {
+    return `/${lang}`;
+  }
+  return `/${lang}${basePath}`;
+}
+
 export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const searchRef = useRef(null);
 
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+  const pathname = usePathname() || "/";
+  const currentLang = detectLang(pathname);
+  const isEnglish = currentLang === "en";
+  const isRTL = currentLang === "fa";
+  const basePath = stripLang(pathname);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -32,13 +68,16 @@ export default function Navbar() {
     console.log("search:", query);
   };
 
-  const brand = isEnglish ? "Simurgh Advanced Materials" : "توسعه مواد پیشرفته سیمرغ";
-  const otherLangHref = isEnglish
-    ? pathname.replace(/^\/en/, "") || "/"
-    : `/en${pathname === "/" ? "" : pathname}`;
-  
-  const rightSideClasses = isEnglish ? "ms-auto flex items-center gap-2 text-navbar-text"
-    : "ms-auto flex flex-row-reverse items-center gap-2 text-navbar-text";
+  const brandByLang = {
+    fa: "توسعه مواد پیشرفته سیمرغ",
+    en: "Simurgh Advanced Materials",
+    tr: "Simurgh İleri Malzemeler",
+  };
+  const brand = brandByLang[currentLang] || brandByLang.fa;
+
+  const rightSideClasses = isRTL
+    ? "ms-auto flex flex-row-reverse items-center gap-2 text-navbar-text"
+    : "ms-auto flex items-center gap-2 text-navbar-text";
 
   return (
     <>
@@ -47,8 +86,8 @@ export default function Navbar() {
         className="sticky top-3 sm:top-5 z-50 mx-auto w-[95%] flex items-center
         rounded-full p-4 gap-4 glass-surface bg-navbar-bg/80 backdrop-blur-lg"
         role="navigation"
-        dir={isEnglish ? "ltr" : "rtl"}
-        lang={isEnglish ? "en" : "fa"}
+        dir={isRTL ? "rtl" : "ltr"}
+        lang={currentLang}
       >
         <div
           className="pointer-events-none absolute inset-0 rounded-[inherit]
@@ -79,7 +118,7 @@ export default function Navbar() {
         </button>
 
         {/* Logo & Brand Name */}
-        <Link href={isEnglish ? "/en" : "/"} className="flex items-center gap-4">
+        <Link href={makePath(currentLang, "/")} className="flex items-center gap-4">
           <Image
             src="/images/logo.png"
             alt="Simurgh logo"
@@ -88,7 +127,7 @@ export default function Navbar() {
             className="object-contain"
           />
           <span className="text-base font-bold text-navbar-heading leading-tight">
-            {brand}          
+            {brand}
           </span>
         </Link>
 
@@ -119,32 +158,28 @@ export default function Navbar() {
           </a>
 
           {/* Language Toggle */}
-          <Link
-            href={otherLangHref}
-            className="navbar-icon px-3 py-1 rounded-full flex items-center gap-1
-            border border-white/25 bg-white/10 text-xs sm:text-sm
-            hover:bg-white/25 hover:border-white/60 hover:cursor-pointer"
-          >
-            <span
-              className={
-                isEnglish
-                  ? "font-semibold text-white"
-                  : "font-semibold text-navbar-text-dark"
-              }
-            >
-              EN
-            </span>
-            <span className="opacity-60">/</span>
-            <span
-              className={
-                !isEnglish
-                  ? "font-semibold text-white"
-                  : "font-semibold text-navbar-text-dark"
-              }
-            >
-              FA
-            </span>
-          </Link>
+          <div className="
+          flex items-center rounded-full overflow-hidden
+          border border-white/25 bg-white/10 text-xs sm:text-sm">
+            {["fa", "en", "tr"].map((langCode) => {
+              const label = langCode.toUpperCase();
+              const href = makePath(langCode, basePath);
+              const active = currentLang === langCode;
+
+              return (
+                <Link
+                  key={langCode}
+                  href={href}
+                  className={`px-3 py-1 cursor-pointer transition-all duration-300 ${active
+                    ? "bg-white/60 text-navbar-text-dark font-semibold"
+                    : "text-navbar-text/80 hover:bg-white/20"
+                    }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
 
           {/* Search Icon & Search Bar
           <form
