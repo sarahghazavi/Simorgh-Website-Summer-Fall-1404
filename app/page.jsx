@@ -186,12 +186,10 @@
 //   );
 // }
 
-// app/page.jsx
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-static";
 
 export default function RootPage() {
-  // Default language = fa
   redirect("/fa");
 }

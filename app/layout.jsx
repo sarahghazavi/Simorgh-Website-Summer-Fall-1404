@@ -33,10 +33,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl" className="font-fa">
       <body>
-          <Navbar />
-          <main className="mx-auto w-[95%] py-8">{children}</main>
-          <ScrollToTop />
-          <Footer />
+        <Navbar />
+        {children}
+        <ScrollToTop />
+        <Footer />
       </body>
     </html>
   );

@@ -1,21 +1,35 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { getLangFromPath } from "@/lib/i18n";
+import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { fetchUiStrings } from "@/lib/uiClient";
 
-export default function TeamCard({ name, role, image, isLead = false }) {
+export default function TeamCard({
+  name,
+  role,
+  image,
+  isLead = false
+}) {
   const pathname = usePathname() || "/";
   const lang = getLangFromPath(pathname);
+  const isRTL = lang === "fa";
 
-  let noImageText;
-  if (lang === "en") {
-    noImageText = "Image not found";
-  } else if (lang === "tr") {
-    noImageText = "Görüntü bulunamadı";
-  } else {
-    noImageText = "تصویر موجود نیست";
-  }
+  const [labels, setLabels] = useState({});
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const map = await fetchUiStrings(lang, "team_card");
+      if (!cancelled) setLabels(map);
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [lang]);
 
   return (
     <article
@@ -26,6 +40,8 @@ export default function TeamCard({ name, role, image, isLead = false }) {
           ? "bg-gradient-to-b from-profile-bg-lead/80 to-white/90 shadow-profile-shadow-lead/50"
           : ""
         }`}
+      dir={isRTL ? "rtl" : "ltr"}
+      lang={lang}
     >
       {/* Image */}
       <div className="relative w-full aspect-square">
@@ -40,7 +56,7 @@ export default function TeamCard({ name, role, image, isLead = false }) {
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-image-bg text-sm">
-            {noImageText}
+            {labels.noImage}
           </div>
         )}
       </div>
@@ -48,8 +64,7 @@ export default function TeamCard({ name, role, image, isLead = false }) {
       {/* Info */}
       <div className="w-full p-4 text-center">
         <h3
-          className={`text-lg font-semibold ${isLead ? "text-profile-text-lead" : "text-profile-text"
-            }`}
+          className={`text-lg font-semibold ${isLead ? "text-profile-text-lead" : "text-profile-text"}`}
         >
           {name}
         </h3>

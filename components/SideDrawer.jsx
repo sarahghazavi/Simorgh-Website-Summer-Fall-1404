@@ -1,69 +1,45 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { fetchUiStrings } from "@/lib/uiClient";
 
-const SUPPORTED_LANGS = ["fa", "en", "tr"];
-
-function detectLang(pathname) {
-  if (!pathname) return "fa";
-  const segments = pathname.split("/");
-  const first = segments[1];
-  if (SUPPORTED_LANGS.includes(first)) return first;
-  return "fa";
-}
-
-function makePath(lang, basePath) {
-  if (lang === "fa") return basePath || "/";
-  if (!basePath || basePath === "/") return `/${lang}`;
-  return `/${lang}${basePath}`;
-}
-
+const NAV_KEY_BY_BASE = {
+  "/": "sideHome",
+  "/products": "sideProducts",
+  "/devices": "sideDevices",
+  "/about": "sideAbout",
+  "/contact": "sideContact",
+};
 const NAV_ITEMS = [
-  {
-    base: "/",
-    labels: { fa: "خانه", en: "Home", tr: "Ana sayfa" },
-  },
-  {
-    base: "/products",
-    labels: { fa: "محصولات", en: "Products", tr: "Ürünler" },
-  },
-  {
-    base: "/devices",
-    labels: { fa: "دستگاه‌ها و تجهیزات", en: "Devices & Equipment", tr: "Cihazlar ve ekipmanlar" },
-  },
-  {
-    base: "/about",
-    labels: { fa: "درباره ما", en: "About us", tr: "Hakkımızda" },
-  },
-  {
-    base: "/contact",
-    labels: { fa: "تماس با ما", en: "Contact", tr: "İletişim" },
-  },
+  { base: "/" },
+  { base: "/products" },
+  { base: "/devices" },
+  { base: "/about" },
+  { base: "/contact" },
 ];
 
 export default function SideDrawer({ isOpen, onClose }) {
   const pathname = usePathname() || "/";
-  const currentLang = detectLang(pathname);
+  const currentLang = getLangFromPath(pathname);
   const isRTL = currentLang === "fa";
 
-  const headerTitle =
-    currentLang === "en" ? "Menu" : currentLang === "tr" ? "Menü" : "منو";
+  const [labels, setLabels] = useState({});
 
-  const footerLine1 =
-    currentLang === "en"
-      ? "© 2025 Simurgh Advanced Materials"
-      : currentLang === "tr"
-        ? "© 2025 Simurgh İleri Malzemeler"
-        : "© 2025 توسعه مواد پیشرفته سیمرغ";
-
-  const footerLine2 =
-    currentLang === "en"
-      ? "All rights reserved."
-      : currentLang === "tr"
-        ? "Tüm hakları saklıdır."
-        : "تمام حقوق محفوظ است.";
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const map = await fetchUiStrings(currentLang, "side");
+      if (!cancelled) setLabels(map);
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLang]);
 
   const initialX = isRTL ? "100%" : "-100%";
   const exitX = initialX;
@@ -98,7 +74,7 @@ export default function SideDrawer({ isOpen, onClose }) {
             <div className="relative z-10 flex h-full flex-col">
               {/* Header + Close Button */}
               <div className="flex items-center justify-between p-5 border-b border-white/30">
-                <h3 className="text-lg font-bold text-heading">{headerTitle}</h3>
+                <h3 className="text-lg font-bold text-heading">{labels.header}</h3>
                 <button
                   onClick={onClose}
                   className="grid h-9 w-9 place-items-center rounded-full text-red-600
@@ -125,9 +101,10 @@ export default function SideDrawer({ isOpen, onClose }) {
               {/* Links */}
               <nav className="flex-1 overflow-y-auto mt-4">
                 <div className="drawer-group">
-                  {NAV_ITEMS.map(({ base, labels }) => {
-                    const href = makePath(currentLang, base);
-                    const label = labels[currentLang] || labels.fa;
+                  {NAV_ITEMS.map(({ base }) => {
+                    const href = buildUrl(currentLang, base);
+                    const navKey = NAV_KEY_BY_BASE[base];
+                    const label = labels[navKey];
                     const isActive = pathname === href;
                     return (
                       <Link
@@ -146,8 +123,8 @@ export default function SideDrawer({ isOpen, onClose }) {
 
               {/* Footer Section */}
               <div className="p-6 border-t border-white/30 text-sm text-sidebar-text/80">
-                <p>{footerLine1}</p>
-                <p className="mt-1 text-xs text-sidebar-text/60">{footerLine2}</p>
+                <p>{labels.footer}</p>
+                <p className="mt-1 text-xs text-sidebar-text/60">{labels.copyRight}</p>
               </div>
             </div>
           </motion.aside>

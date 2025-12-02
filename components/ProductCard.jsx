@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { getLangFromPath, buildUrl } from "@/lib/i18n";
+import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { fetchUiStrings } from "@/lib/uiClient";
 
 export default function ProductCard({
   slug,
@@ -16,41 +18,25 @@ export default function ProductCard({
   const lang = getLangFromPath(pathname);
   const isRTL = lang === "fa";
 
-  const labelsFa = {
-    noImage: "تصویر موجود نیست",
-    priceLabel: "قیمت",
-    currency: "تومان",
-    viewLabel: "مشاهده محصول",
-  };
+  const [labels, setLabels] = useState({});
 
-  const labelsEn = {
-    noImage: "Image not found",
-    priceLabel: "Price",
-    currency: "Toman",
-    viewLabel: "View product",
-  };
-
-  const labelsTr = {
-    noImage: "Görüntü bulunamadı",
-    priceLabel: "Fiyat",
-    currency: "Tümen",
-    viewLabel: "Ürünü görüntüle",
-  };
-
-  let L;
-  if (lang === "en") L = labelsEn;
-  else if (lang === "tr") L = labelsTr;
-  else L = labelsFa;
-
-  const productHref = buildUrl(lang, `/products/${slug}`);
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const map = await fetchUiStrings(lang, "product_card");
+      if (!cancelled) setLabels(map);
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [lang]);
 
   const formatPrice = (value) => {
     if (value == null) return "";
     const num = Number(value);
     if (Number.isNaN(num)) return "";
-    if (lang === "fa") {
-      return num.toLocaleString("fa-IR");
-    }
+    if (lang === "fa") return num.toLocaleString("fa-IR");
     return num.toLocaleString("en-US");
   };
 
@@ -71,8 +57,8 @@ export default function ProductCard({
       <div className="relative z-10 flex h-full flex-col">
         {/* Image */}
         <div
-          className="relative aspect-[16/9] w-full flex items-center justify-center 
-                     overflow-hidden rounded-t-3xl bg-white/20"
+          className="relative aspect-[16/9] w-full flex items-center justify-center
+          overflow-hidden rounded-t-3xl bg-white/20"
         >
           {image ? (
             <Image
@@ -85,7 +71,7 @@ export default function ProductCard({
             />
           ) : (
             <div className="absolute inset-0 grid place-items-center text-icon-text/60">
-              {L.noImage}
+              {labels.noImage}
             </div>
           )}
         </div>
@@ -95,7 +81,7 @@ export default function ProductCard({
           <div>
             {/* Title */}
             <Link
-              href={productHref}
+              href={buildUrl(lang, `/products/${slug}`)}
               className="block mb-3 text-lg font-bold text-heading
               hover:text-heading-hover transition-colors duration-300"
             >
@@ -114,16 +100,16 @@ export default function ProductCard({
           <div className="mt-5 flex items-center justify-between text-sm">
             {price != null && (
               <div className="text-text/70">
-                {L.priceLabel}:{" "}
+                {labels.priceLabel}:{" "}
                 <span className="font-semibold text-heading">
                   {formatPrice(price)}
                 </span>{" "}
-                {L.currency}
+                {labels.currency}
               </div>
             )}
 
             <Link
-              href={productHref}
+              href={buildUrl(lang, `/products/${slug}`)}
               className="inline-flex items-center gap-1 text-btn-accent-bg
               hover:text-btn-accent-bg-hover transition-all duration-300 group"
             >
@@ -131,7 +117,7 @@ export default function ProductCard({
                 className="border-b border-transparent group-hover:border-current
                 transition-all duration-300"
               >
-                {L.viewLabel}
+                {labels.viewLabel}
               </span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"

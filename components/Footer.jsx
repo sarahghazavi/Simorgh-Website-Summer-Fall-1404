@@ -2,95 +2,42 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-
-const SUPPORTED_LANGS = ["fa", "en", "tr"];
-
-function detectLang(pathname) {
-  if (!pathname) return "fa";
-  const segments = pathname.split("/");
-  const first = segments[1];
-  if (SUPPORTED_LANGS.includes(first)) return first;
-  return "fa";
-}
-
-function makePath(lang, base) {
-  if (lang === "fa") return base || "/";
-  if (!base || base === "/") return `/${lang}`;
-  return `/${lang}${base}`;
-}
-
-const labels = {
-  fa: {
-    ariaLabel: "پاورقی سایت توسعه مواد پیشرفته سیمرغ",
-    brand: "توسعه مواد پیشرفته سیمرغ",
-    slogan: "پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته",
-    quickAccess: "دسترسی سریع",
-    contactHeading: "ارتباط با ما",
-    socialHeading: "شبکه‌های اجتماعی",
-    home: "خانه",
-    products: "محصولات",
-    devices: "دستگاه‌ها و تجهیزات",
-    about: "درباره ما",
-    contactMenu: "تماس با ما",
-    address:
-      "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳، طبقه ۹",
-    copyrightSuffix: "همه حقوق محفوظ است.",
-  },
-  en: {
-    ariaLabel: "Footer of Simurgh Advanced Materials website",
-    brand: "Simurgh Advanced Materials",
-    slogan:
-      "Research, development, and delivery of products and services in advanced materials.",
-    quickAccess: "Quick links",
-    contactHeading: "Contact us",
-    socialHeading: "Social media",
-    home: "Home",
-    products: "Products",
-    devices: "Devices & Equipment",
-    about: "About us",
-    contactMenu: "Contact",
-    address:
-      "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahaei, Vanak, Tehran, Iran",
-    copyrightSuffix: "All rights reserved.",
-  },
-  tr: {
-    ariaLabel: "Simurgh İleri Malzemeler web sitesinin altbilgisi",
-    brand: "Simurgh İleri Malzemeler",
-    slogan:
-      "İleri malzemeler alanında araştırma, geliştirme ve ürün/hizmet sunumu.",
-    quickAccess: "Hızlı erişim",
-    contactHeading: "Bizimle iletişime geçin",
-    socialHeading: "Sosyal medya",
-    home: "Ana sayfa",
-    products: "Ürünler",
-    devices: "Cihazlar ve ekipmanlar",
-    about: "Hakkımızda",
-    contactMenu: "İletişim",
-    address:
-      "Bina 150, 3. ve 9. kat, Molla Sadra Caddesi, Şiraz ve Şeyh Bahaei arasında, Vanak, Tahran, İran",
-    copyrightSuffix: "Tüm hakları saklıdır.",
-  },
-};
+import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { fetchUiStrings } from "@/lib/uiClient";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   const pathname = usePathname() || "/";
-  const currentLang = detectLang(pathname);
-  const L = labels[currentLang] || labels.fa;
+  const currentLang = getLangFromPath(pathname);
   const isRTL = currentLang === "fa";
 
-  const homeHref = makePath(currentLang, "/");
-  const productsHref = makePath(currentLang, "/products");
-  const devicesHref = makePath(currentLang, "/devices");
-  const aboutHref = makePath(currentLang, "/about");
-  const contactHref = makePath(currentLang, "/contact");
+  const [labels, setLabels] = useState({});
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const map = await fetchUiStrings(currentLang, "footer");
+      if (!cancelled) setLabels(map);
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLang]);
+
+  const homeHref = buildUrl(currentLang, "/");
+  const productsHref = buildUrl(currentLang, "/products");
+  const devicesHref = buildUrl(currentLang, "/devices");
+  const aboutHref = buildUrl(currentLang, "/about");
+  const contactHref = buildUrl(currentLang, "/contact");
 
   return (
     <footer
       className="relative mx-auto mt-12 mb-6 w-[95%] rounded-4xl p-8
       bg-footer-bg backdrop-blur-md shadow-lg overflow-hidden glass-surface"
-      aria-label={L.ariaLabel}
+      aria-label={labels.ariaLabel}
       dir={isRTL ? "rtl" : "ltr"}
       lang={currentLang}
     >
@@ -128,9 +75,9 @@ export default function Footer() {
 
         {/* 2. Brand Name */}
         <div className={isRTL ? "text-right" : ""}>
-          <h3 className="mb-4 text-footer-heading font-bold">{L.brand}</h3>
+          <h3 className="mb-4 text-footer-heading font-bold">{labels.brand}</h3>
           <p className={"text-footer-heading " + (isRTL ? "text-justify" : "text-left")}>
-            {L.slogan}
+            {labels.slogan}
           </p>
         </div>
 
@@ -138,22 +85,22 @@ export default function Footer() {
 
         {/* 3. Quick Access Links */}
         <nav className={isRTL ? "text-right" : ""}>
-          <h4 className="mb-4 text-footer-heading font-bold">{L.quickAccess}</h4>
+          <h4 className="mb-4 text-footer-heading font-bold">{labels.quickAccess}</h4>
           <ul className="space-y-3">
             <li>
-              <Link href={homeHref} className="footer-link">{L.home}</Link>
+              <Link href={homeHref} className="footer-link">{labels.home}</Link>
             </li>
             <li>
-              <Link href={productsHref} className="footer-link">{L.products}</Link>
+              <Link href={productsHref} className="footer-link">{labels.products}</Link>
             </li>
             <li>
-              <Link href={devicesHref} className="footer-link">{L.devices}</Link>
+              <Link href={devicesHref} className="footer-link">{labels.devices}</Link>
             </li>
             <li>
-              <Link href={aboutHref} className="footer-link">{L.about}</Link>
+              <Link href={aboutHref} className="footer-link">{labels.about}</Link>
             </li>
             <li>
-              <Link href={contactHref} className="footer-link">{L.contactMenu}</Link>
+              <Link href={contactHref} className="footer-link">{labels.contactMenu}</Link>
             </li>
           </ul>
         </nav>
@@ -162,7 +109,7 @@ export default function Footer() {
 
         {/* 4. Contact */}
         <div className={isRTL ? "text-right" : ""}>
-          <h4 className="mb-4 text-footer-heading font-bold">{L.contactHeading}</h4>
+          <h4 className="mb-4 text-footer-heading font-bold">{labels.contactHeading}</h4>
           <ul className="space-y-4 text-footer-heading">
             {/* Phone */}
             <li className="flex items-center gap-5">
@@ -186,8 +133,8 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <a href="tel:021-88053068" className="footer-link break-words">
-                021-88053068
+              <a href={`tel:${labels.phone}`} className="footer-link break-words">
+                {labels.phone}
               </a>
             </li>
 
@@ -220,11 +167,8 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <a
-                href="mailto:info@simurghchem.com"
-                className="footer-link break-words"
-              >
-                info@simurghchem.com
+              <a href={`mailto:${labels.email}`} className="footer-link break-words">
+                {labels.email}
               </a>
             </li>
 
@@ -261,7 +205,7 @@ export default function Footer() {
                 href="https://maps.app.goo.gl/oMPzSHADwCWBruuk9"
                 className="footer-link break-words text-justify"
               >
-                {L.address}
+                {labels.address}
               </a>
             </li>
           </ul>
@@ -276,7 +220,7 @@ export default function Footer() {
       >
         {/* Social */}
         <div className="flex flex-col items-center gap-3 md:flex-row md:gap-4">
-          <h4 className="text-footer-heading font-bold">{L.socialHeading}</h4>
+          <h4 className="text-footer-heading font-bold">{labels.socialHeading}</h4>
           <div className="flex items-center gap-4">
             {/* Telegram */}
             <a
@@ -374,7 +318,7 @@ export default function Footer() {
 
         <span
           className={"text-center " + (isRTL ? "md:text-right" : "md:text-left")}>
-          © {year} {L.brand} — {L.copyrightSuffix}
+          © {year} {labels.brand} — {labels.copyrightSuffix}
         </span>
       </div>
     </footer>
