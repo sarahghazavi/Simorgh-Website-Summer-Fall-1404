@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { getLangFromPath, buildUrl } from "@/lib/i18n";
 
 export default function ProductCard({
   slug,
@@ -11,8 +12,9 @@ export default function ProductCard({
   price,
   image,
 }) {
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+  const pathname = usePathname() || "/";
+  const lang = getLangFromPath(pathname);
+  const isRTL = lang === "fa";
 
   const labelsFa = {
     noImage: "تصویر موجود نیست",
@@ -28,19 +30,28 @@ export default function ProductCard({
     viewLabel: "View product",
   };
 
-  const L = isEnglish ? labelsEn : labelsFa;
+  const labelsTr = {
+    noImage: "Görüntü bulunamadı",
+    priceLabel: "Fiyat",
+    currency: "Tümen",
+    viewLabel: "Ürünü görüntüle",
+  };
 
-  const productHref = isEnglish
-    ? `/en/products/${slug}`
-    : `/products/${slug}`;
+  let L;
+  if (lang === "en") L = labelsEn;
+  else if (lang === "tr") L = labelsTr;
+  else L = labelsFa;
+
+  const productHref = buildUrl(lang, `/products/${slug}`);
 
   const formatPrice = (value) => {
     if (value == null) return "";
     const num = Number(value);
     if (Number.isNaN(num)) return "";
-    return isEnglish
-      ? num.toLocaleString("en-US")
-      : num.toLocaleString("fa-IR");
+    if (lang === "fa") {
+      return num.toLocaleString("fa-IR");
+    }
+    return num.toLocaleString("en-US");
   };
 
   return (
@@ -51,8 +62,8 @@ export default function ProductCard({
       hover:shadow-[0_12px_45px_-10px_rgba(0,0,0,0.55)]
       hover:scale-[1.02] hover:bg-white/55 group
       transition-all duration-300"
-      dir={isEnglish ? "ltr" : "rtl"}
-      lang={isEnglish ? "en" : "fa"}
+      dir={isRTL ? "rtl" : "ltr"}
+      lang={lang}
     >
       <div className="glass-ring" />
 

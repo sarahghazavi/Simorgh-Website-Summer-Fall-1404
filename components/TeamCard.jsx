@@ -2,23 +2,30 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { getLangFromPath } from "@/lib/i18n";
 
 export default function TeamCard({ name, role, image, isLead = false }) {
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+  const pathname = usePathname() || "/";
+  const lang = getLangFromPath(pathname);
 
-  const noImageText = isEnglish ? "Image not found" : "تصویر موجود نیست";
+  let noImageText;
+  if (lang === "en") {
+    noImageText = "Image not found";
+  } else if (lang === "tr") {
+    noImageText = "Görüntü bulunamadı";
+  } else {
+    noImageText = "تصویر موجود نیست";
+  }
 
   return (
     <article
       className={`group relative flex flex-col items-center rounded-2xl overflow-hidden 
       bg-white/80 backdrop-blur-md border border-white/40 shadow-md
       hover:-translate-y-1 hover:shadow-lg
-      transition-all duration-300 ${
-        isLead
+      transition-all duration-300 ${isLead
           ? "bg-gradient-to-b from-profile-bg-lead/80 to-white/90 shadow-profile-shadow-lead/50"
           : ""
-      }`}
+        }`}
     >
       {/* Image */}
       <div className="relative w-full aspect-square">
@@ -41,9 +48,8 @@ export default function TeamCard({ name, role, image, isLead = false }) {
       {/* Info */}
       <div className="w-full p-4 text-center">
         <h3
-          className={`text-lg font-semibold ${
-            isLead ? "text-profile-text-lead" : "text-profile-text"
-          }`}
+          className={`text-lg font-semibold ${isLead ? "text-profile-text-lead" : "text-profile-text"
+            }`}
         >
           {name}
         </h3>
