@@ -215,7 +215,7 @@ export default async function About({ params }) {
                             name={m.translation?.full_name ?? m.slug}
                             role={m.translation?.role ?? ""}
                             image={m.image_url || ""}
-                            isLead={m.is_lead}
+                            isLead={Boolean(m.is_lead)}
                         />
                     ))}
                 </div>
@@ -224,15 +224,16 @@ export default async function About({ params }) {
             {/* CTA */}
             <section className="mt-20">
                 <div
-                    className="glass-surface p-6 gap-4 flex flex-col
-                items-center justify-between text-center md:flex-row md:text-right"
+                    className={`glass-surface p-6 flex flex-col gap-4 items-center text-center
+                    md:flex-row md:items-center md:gap-8
+                    ${isRTL ? "md:text-right" : "md:text-left"}`}
                 >
                     <div className="glass-ring" />
-                    <div className="space-y-3">
+                    <div className="flex-1 space-y-3">
                         <h3 className="text-xl font-bold text-heading">{T.ctaTitle}</h3>
                         <p className="mt-1 text-text/90">{T.ctaText}</p>
                     </div>
-                    <Link href={contactHref} className="btn-frame btn-accent">
+                    <Link href={contactHref} className="md:ms-auto btn-frame btn-accent">
                         {T.ctaButton}
                     </Link>
                 </div>
