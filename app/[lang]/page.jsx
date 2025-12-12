@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
 async function getProducts(lang) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     const res = await fetch(`${baseUrl}/api/products/?lang=${lang}`);
     if (!res.ok) throw new Error("Failed to fetch products");
     return res.json();

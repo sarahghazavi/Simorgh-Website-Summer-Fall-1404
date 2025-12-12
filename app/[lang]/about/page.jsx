@@ -14,9 +14,7 @@ const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
 async function getTeam(lang) {
     const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/team/?lang=${lang}`, {
-        cache: "force-cache",
-    });
+    const res = await fetch(`${API}/api/team/?lang=${lang}`, { cache: "force-cache" });
     if (!res.ok) throw new Error("Team fetch failed");
     return res.json();
 }

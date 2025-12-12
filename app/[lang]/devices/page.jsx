@@ -12,9 +12,7 @@ const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
 async function getDevices(lang) {
     const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/devices/?lang=${lang}`, {
-        cache: "force-cache",
-    });
+    const res = await fetch(`${API}/api/devices/?lang=${lang}`, { cache: "force-cache" });
     if (!res.ok) throw new Error("Devices fetch failed");
     return res.json();
 }

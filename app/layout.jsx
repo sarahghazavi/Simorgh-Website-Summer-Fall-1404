@@ -4,8 +4,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import "../styles/global.css";
 
 export const metadata = {
-  title: "توسعه مواد پیشرفته سیمرغ",
-  description: "از پژوهش تا محصول؛ طراحی و توسعه مواد پیشرفته",
   icons: {
     icon: [
       {
