@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 import { buildUrl } from "@/lib/i18n";
 import { fetchUiStrings } from "@/lib/uiClient";
 
-export const metadata = {
-    title: "توسعه مواد پیشرفته سیمرغ | خانه",
-};
+export async function generateMetadata({ params }) {
+    const lang = params?.lang || "fa";
+    const metadata = await fetchUiStrings(lang, "metadata");
+    return { title: metadata.title + " | " + metadata.home };
+}
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 

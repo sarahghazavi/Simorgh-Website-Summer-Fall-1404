@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { getLangFromPath, buildUrl } from "@/lib/i18n";
 import { fetchUiStrings } from "@/lib/uiClient";
 
 export default function Footer() {
@@ -14,13 +14,22 @@ export default function Footer() {
   const isRTL = currentLang === "fa";
 
   const [labels, setLabels] = useState({});
+  const [metaLabels, setMetaLabels] = useState({});
 
   useEffect(() => {
     let cancelled = false;
+
     async function load() {
-      const map = await fetchUiStrings(currentLang, "footer");
-      if (!cancelled) setLabels(map);
+      const [footerMap, metaMap] = await Promise.all([
+        fetchUiStrings(currentLang, "footer"),
+        fetchUiStrings(currentLang, "metadata"),
+      ]);
+      if (!cancelled) {
+        setLabels(footerMap || {});
+        setMetaLabels(metaMap || {});
+      }
     }
+
     load();
     return () => {
       cancelled = true;
@@ -88,19 +97,19 @@ export default function Footer() {
           <h4 className="mb-4 text-footer-heading font-bold">{labels.quickAccess}</h4>
           <ul className="space-y-3">
             <li>
-              <Link href={homeHref} className="footer-link">{labels.home}</Link>
+              <Link href={homeHref} className="footer-link">{metaLabels.home}</Link>
             </li>
             <li>
-              <Link href={productsHref} className="footer-link">{labels.products}</Link>
+              <Link href={productsHref} className="footer-link">{metaLabels.products}</Link>
             </li>
             <li>
-              <Link href={devicesHref} className="footer-link">{labels.devices}</Link>
+              <Link href={devicesHref} className="footer-link">{metaLabels.devices}</Link>
             </li>
             <li>
-              <Link href={aboutHref} className="footer-link">{labels.about}</Link>
+              <Link href={aboutHref} className="footer-link">{metaLabels.about}</Link>
             </li>
             <li>
-              <Link href={contactHref} className="footer-link">{labels.contactMenu}</Link>
+              <Link href={contactHref} className="footer-link">{metaLabels.contact}</Link>
             </li>
           </ul>
         </nav>

@@ -4,37 +4,32 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { getLangFromPath, buildUrl, } from "@/lib/i18n";
+import { getLangFromPath, buildUrl } from "@/lib/i18n";
 import { fetchUiStrings } from "@/lib/uiClient";
-
-const NAV_KEY_BY_BASE = {
-  "/": "sideHome",
-  "/products": "sideProducts",
-  "/devices": "sideDevices",
-  "/about": "sideAbout",
-  "/contact": "sideContact",
-};
-const NAV_ITEMS = [
-  { base: "/" },
-  { base: "/products" },
-  { base: "/devices" },
-  { base: "/about" },
-  { base: "/contact" },
-];
+import { NAV_ROUTES } from "@lib/navRoutes";
 
 export default function SideDrawer({ isOpen, onClose }) {
   const pathname = usePathname() || "/";
   const currentLang = getLangFromPath(pathname);
   const isRTL = currentLang === "fa";
 
-  const [labels, setLabels] = useState({});
+  const [sideLabels, setSideLabels] = useState({});
+  const [metaLabels, setMetaLabels] = useState({});
 
   useEffect(() => {
     let cancelled = false;
+
     async function load() {
-      const map = await fetchUiStrings(currentLang, "side");
-      if (!cancelled) setLabels(map);
+      const [sideMap, metaMap] = await Promise.all([
+        fetchUiStrings(currentLang, "side"),
+        fetchUiStrings(currentLang, "metadata"),
+      ]);
+      if (!cancelled) {
+        setSideLabels(sideMap || {});
+        setMetaLabels(metaMap || {});
+      }
     }
+
     load();
     return () => {
       cancelled = true;
@@ -43,9 +38,7 @@ export default function SideDrawer({ isOpen, onClose }) {
 
   const initialX = isRTL ? "100%" : "-100%";
   const exitX = initialX;
-  const sidePositionClass = isRTL
-    ? "right-0 rounded-l-3xl"
-    : "left-0 rounded-r-3xl";
+  const sidePositionClass = isRTL ? "right-0 rounded-l-3xl" : "left-0 rounded-r-3xl";
 
   return (
     <AnimatePresence>
@@ -72,9 +65,9 @@ export default function SideDrawer({ isOpen, onClose }) {
           >
             {/* Drawer content */}
             <div className="relative z-10 flex h-full flex-col">
-              {/* Header + Close Button */}
+              {/* Header */}
               <div className="flex items-center justify-between p-5 border-b border-white/30">
-                <h3 className="text-lg font-bold text-heading">{labels.header}</h3>
+                <h3 className="text-lg font-bold text-heading">{sideLabels.header}</h3>
                 <button
                   onClick={onClose}
                   className="grid h-9 w-9 place-items-center rounded-full text-red-600
@@ -101,11 +94,11 @@ export default function SideDrawer({ isOpen, onClose }) {
               {/* Links */}
               <nav className="flex-1 overflow-y-auto mt-4">
                 <div className="drawer-group">
-                  {NAV_ITEMS.map(({ base }) => {
+                  {NAV_ROUTES.map(({ base, key }) => {
                     const href = buildUrl(currentLang, base);
-                    const navKey = NAV_KEY_BY_BASE[base];
-                    const label = labels[navKey];
+                    const label = metaLabels[key];
                     const isActive = pathname === href;
+
                     return (
                       <Link
                         key={href}
@@ -121,10 +114,10 @@ export default function SideDrawer({ isOpen, onClose }) {
                 </div>
               </nav>
 
-              {/* Footer Section */}
+              {/* Footer */}
               <div className="p-6 border-t border-white/30 text-sm text-sidebar-text/80">
-                <p>{labels.footer}</p>
-                <p className="mt-1 text-xs text-sidebar-text/60">{labels.copyRight}</p>
+                <p>{sideLabels.footer}</p>
+                <p className="mt-1 text-xs text-sidebar-text/60">{sideLabels.copyRight}</p>
               </div>
             </div>
           </motion.aside>
