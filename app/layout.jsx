@@ -2,6 +2,13 @@ import Navbar from "@components/Navbar";
 import Footer from "@components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import "../styles/global.css";
+import { Vazirmatn } from 'next/font/google'
+
+const vazirmatn = Vazirmatn({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+})
 
 export const metadata = {
   icons: {
@@ -29,7 +36,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fa" dir="rtl" className="font-fa">
+    <html lang="fa" dir="rtl" className={vazirmatn.className}>
       <body>
         <Navbar />
         {children}

@@ -2,36 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { buildUrl } from "@/lib/i18n";
-import { fetchUiStrings } from "@/lib/uiClient";
+import { fetchUiStrings, getProductStatic, getAllSlugsStatic } from "@/lib/uiClient";
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-async function getProduct(lang, slug) {
-    const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/products/${slug}/?lang=${lang}`, { cache: "force-cache" });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error("Failed to fetch product");
-    return res.json();
-}
-
-async function getAllSlugs() {
-    const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-
-    const langs = ["fa", "en", "tr"];
-    const results = await Promise.all(
-        langs.map(async (l) => {
-            const res = await fetch(`${API}/api/products/?lang=${l}`, { cache: "force-cache" });
-            if (!res.ok) return [];
-            const list = await res.json();
-            return list.map((p) => p.slug).filter(Boolean);
-        })
-    );
-
-    return [...new Set(results.flat())];
-}
-
 export async function generateStaticParams() {
-    const slugs = await getAllSlugs();
+    const slugs = await getAllSlugsStatic();
     return slugs.flatMap((slug) => [
         { lang: "fa", slug },
         { lang: "en", slug },
@@ -45,7 +21,7 @@ export async function generateMetadata({ params }) {
 
     const [metadata, product] = await Promise.all([
         fetchUiStrings(lang, "metadata"),
-        getProduct(lang, slug),
+        getProductStatic(lang, slug)
     ]);
 
     const productName = product?.translation?.name || slug;
@@ -64,7 +40,7 @@ export default async function ProductDetail({ params }) {
     if (!SUPPORTED_LANGS.includes(lang)) redirect("/fa");
 
     const [product, T] = await Promise.all([
-        getProduct(lang, slug),
+        getProductStatic(lang, slug),
         fetchUiStrings(lang, "product_detail"),
     ]);
 
@@ -72,7 +48,6 @@ export default async function ProductDetail({ params }) {
 
     const isRTL = lang === "fa";
     const backHref = buildUrl(lang, "/products");
-
     const title = product.translation?.name ?? product.slug;
     const explanation = product.translation?.description ?? product.translation?.short_description ?? "";
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { fetchUiStrings } from "@/lib/uiClient";
+import { fetchUiStrings, getDevicesStatic } from "@/lib/uiClient";
 
 export async function generateMetadata({ params }) {
     const lang = params?.lang || "fa";
@@ -10,23 +10,15 @@ export async function generateMetadata({ params }) {
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-async function getDevices(lang) {
-    const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/devices/?lang=${lang}`, { cache: "force-cache" });
-    if (!res.ok) throw new Error("Devices fetch failed");
-    return res.json();
-}
-
-async function getDevicesStrings(lang) {
-    return fetchUiStrings(lang, "devices");
-}
-
 export default async function Devices({ params }) {
     const lang = params.lang;
 
     if (!SUPPORTED_LANGS.includes(lang)) redirect("/fa");
 
-    const [devices, T] = await Promise.all([getDevices(lang), getDevicesStrings(lang),]);
+    const [devices, T] = await Promise.all([
+        getDevicesStatic(lang),
+        fetchUiStrings(lang, "devices")
+    ]);
 
     const isRTL = lang === "fa";
 
@@ -53,7 +45,7 @@ export default async function Devices({ params }) {
             {/* Devices */}
             <section className="mt-10 mb-10 space-y-12">
                 {devices.map((d) => {
-                    const title = d.translation?.title ?? "";
+                    const title = d.translation?.name ?? "";
                     const summary = d.translation?.description ?? "";
                     const image = d.image_url ?? "";
 

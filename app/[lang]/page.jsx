@@ -2,7 +2,7 @@ import Link from "next/link";
 import ProductCard from "@components/ProductCard";
 import { redirect } from "next/navigation";
 import { buildUrl } from "@/lib/i18n";
-import { fetchUiStrings } from "@/lib/uiClient";
+import { fetchUiStrings, getProductsStatic } from "@/lib/uiClient";
 
 export async function generateMetadata({ params }) {
     const lang = params?.lang || "fa";
@@ -12,23 +12,12 @@ export async function generateMetadata({ params }) {
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-async function getProducts(lang) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${baseUrl}/api/products/?lang=${lang}`);
-    if (!res.ok) throw new Error("Failed to fetch products");
-    return res.json();
-}
-
-async function getHomeStrings(lang) {
-    return fetchUiStrings(lang, "home");
-}
-
 export default async function Home({ params: { lang } }) {
     if (!SUPPORTED_LANGS.includes(lang)) redirect("/fa");
 
     const [products, T] = await Promise.all([
-        getProducts(lang),
-        getHomeStrings(lang),
+        getProductsStatic(lang),
+        fetchUiStrings(lang, "home"),
     ]);
 
     const isRTL = lang === "fa";

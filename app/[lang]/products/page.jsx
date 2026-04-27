@@ -1,32 +1,25 @@
 import { redirect } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
-import { fetchUiStrings } from "@/lib/uiClient";
+import { fetchUiStrings, getProductsStatic } from "@/lib/uiClient";
 
 export async function generateMetadata({ params }) {
     const lang = params?.lang || "fa";
     const metadata = await fetchUiStrings(lang, "metadata");
-    return { title: metadata.title + " | " + metadata.about };
+    return { title: metadata.title + " | " + metadata.products };
 }
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
-
-async function getProducts(lang) {
-    const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/products/?lang=${lang}`, { cache: "force-cache" });
-    if (!res.ok) throw new Error("Failed to fetch products");
-    return res.json();
-}
-
-async function getProductsStrings(lang) {
-    return fetchUiStrings(lang, "products");
-}
 
 export default async function Products({ params }) {
     const lang = params.lang;
 
     if (!SUPPORTED_LANGS.includes(lang)) redirect("/fa");
 
-    const [products, T] = await Promise.all([getProducts(lang), getProductsStrings(lang)]);
+    const [products, T] = await Promise.all([
+        getProductsStatic(lang),
+        fetchUiStrings(lang, "products")
+    ]);
+
     const isRTL = lang === "fa";
 
     return (

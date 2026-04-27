@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import TeamCard from "@components/TeamCard";
 import { buildUrl } from "@/lib/i18n";
-import { fetchUiStrings } from "@/lib/uiClient";
+import { fetchUiStrings, getTeamStatic } from "@/lib/uiClient";
 
 export async function generateMetadata({ params }) {
     const lang = params?.lang || "fa";
@@ -12,23 +12,15 @@ export async function generateMetadata({ params }) {
 
 const SUPPORTED_LANGS = ["fa", "en", "tr"];
 
-async function getTeam(lang) {
-    const API = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${API}/api/team/?lang=${lang}`, { cache: "force-cache" });
-    if (!res.ok) throw new Error("Team fetch failed");
-    return res.json();
-}
-
-async function getAboutStrings(lang) {
-    return fetchUiStrings(lang, "about");
-}
-
 export default async function About({ params }) {
     const lang = params.lang;
 
     if (!SUPPORTED_LANGS.includes(lang)) redirect("/fa");
 
-    const [team, T] = await Promise.all([getTeam(lang), getAboutStrings(lang)]);
+    const [team, T] = await Promise.all([
+        getTeamStatic(lang),
+        fetchUiStrings(lang, "about")
+    ]);
 
     const productsHref = buildUrl(lang, "/products");
     const contactHref = buildUrl(lang, "/contact");

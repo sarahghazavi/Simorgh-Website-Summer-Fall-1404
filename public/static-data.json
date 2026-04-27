@@ -1,0 +1,1140 @@
+{
+  "uiStrings": {
+    "fa": {
+      "home": {
+        "contactButton": "تماس تلفنی",
+        "contactCtaText": "همین حالا با ما تماس بگیرید.",
+        "contactCtaTitle": "آماده شروع همکاری هستید؟",
+        "heroSubtitleLine1": "از پژوهش تا محصول",
+        "heroSubtitleLine2": "طراحی، نمونه‌سازی و پیاده‌سازی راهکارهای نوآورانه در حوزه مواد پیشرفته",
+        "heroTitle": "توسعه مواد پیشرفته سیمرغ",
+        "introP1": "شرکت دانش بنیان توسعه مواد پیشرفته سیمرغ در سال ۱۴۰۳ با هدف توسعه فناوری‌های نوین در تولید انواع کاتالیست‌های خودرویی و با تکیه بر بیش از دو دهه تجربه موسسان خود در صنعت کاتالیست‌های پتروشیمی و فولاد کشور تاسیس گردید.",
+        "introP2": "این مجموعه با اتکا بر دانش بومی متخصصان ایرانی، بهره‌گیری از جدیدترین استانداردهای بین‌المللی، ماشین آلات پیشرفته و آزمایشگاه تخصصی کنترل کیفیت، ماموریت خود را در مسیر ارتقای کیفیت هوای کشور، افزایش بهره‌وری موتورهای احتراقی، حرکت به‌سوی صنعت سبز وپایدار و همچنین توسعه کاتالیست‌های صنایع پتروشیمی، فولاد و محیط‌زیستی بنیان نهاده است.",
+        "introP3": "در مسیر توسعه صنعتی، شرکت دانش بنیان توسعه مواد پیشرفته سیمرغ با تکیه بر توان تولیدی بالا، کنترل کیفی دقیق و پایبندی به استانداردهای جهانی و با توجه ویژه به تحقیقات و نوآوری، افق‌های تازه‌ای از حضور در بازارهای بین‌المللی را گشوده است. این شرکت صادرات محصولات خود به کشورهای منطقه و فراتر از آن را به عنوان یکی از اهداف راهبردی کلیدی خود دنبال می‌کند.",
+        "introP4": "ما باور داریم که آینده صنعت خودرو و صنایع پیشرفته ایران در گرو کیفیت، دانش و تعهد است و سیمرغ، به عنوان نماد ایرانی در صنعت کاتالیست کشور، خود را متعهد می‌داند تا هم‌پای فناوری‌های جهانی حرکت کرده و سهمی موثر در مسیر توسعه صنعتی و صادرات محور ایران ایفا نماید.",
+        "introTitle": "معرفی شرکت",
+        "productsCta": "همه محصولات",
+        "productsTitle": "محصولات",
+        "whyBullet1": "پشتوانه ۲۰+ سال تجربه موسسان در پتروشیمی و فولاد",
+        "whyBullet2": "استانداردهای بین‌المللی، ماشین‌آلات پیشرفته و آزمایشگاه تخصصی",
+        "whyBullet3": "با شعار هوای پاک‌تر، بهره‌وری بالاتر و صنعت سبز",
+        "whyBullet4": "رویکرد صادراتی و حضور در بازارهای بین‌المللی",
+        "whyTitle": "چرا سیمرغ؟"
+      },
+      "metadata": {
+        "about": "درباره ما",
+        "contact": "تماس با ما",
+        "devices": "دستگاه‌ها و تجهیزات",
+        "home": "خانه",
+        "notFound": "محصول یافت نشد",
+        "products": "محصولات",
+        "title": "توسعه مواد پیشرفته سیمرغ"
+      },
+      "about": {
+        "ctaButton": "تماس تلفنی",
+        "ctaText": "برای پروژه‌های سفارشی، انتقال فناوری یا مشاوره‌ی فنی با ما در ارتباط باشید.",
+        "ctaTitle": "آماده شروع همکاری هستید؟",
+        "heroContactButton": "ارتباط با ما",
+        "heroProductsButton": "مشاهده محصولات",
+        "heroText": "توسعه مواد پیشرفته سیمرغ ثمره‌ی همکاری استادان و مدیران باسابقه در حوزه‌های نفت، گاز، پتروشیمی، فولاد و خودروسازی است. با اتکا به تجربه‌های عمیق مدیریتی و تحقیق و توسعه، امروز تمرکز ما بر ارتقای کیفیت کاتالیست‌های خودرویی، افزایش بهره‌وری تولید و همکاری نزدیک با خودروسازان بزرگ کشور است.",
+        "heroTitle": "درباره‌ی سیمرغ",
+        "highlightsDesc1": "همکاری متخصصان با سابقه در نفت، گاز، پتروشیمی، فولاد و خودروسازی",
+        "highlightsDesc2": "حضور اساتید و مدیران نام‌آشنا با دهه‌ها تجربه و مدیریت R&D",
+        "highlightsDesc3": "تولید ۴۵۰٬۰۰۰ کاتالیست خودرو در سال و همکاری با خودروسازان بزرگ",
+        "highlightsTitle1": "تاسیس بر پایه اجماع نخبگان",
+        "highlightsTitle2": "رهبران علمی و صنعتی",
+        "highlightsTitle3": "ظرفیت و همکاری خودرویی",
+        "introP1": "شرکت توسعه مواد پیشرفته سیمرغ با اجماع و هم‌فکری جمعی از نخبگان برجسته صنعت کاتالیست کشور تاسیس گردیده است. این شرکت حاصل همکاری گروهی از متخصصان و مدیران باسابقه در حوزه‌های نفت، گاز، پتروشیمی، فولاد و خودروسازی است که هر یک نقش مهمی در توسعه صنعت کاتالیست ایران ایفا کرده‌اند.",
+        "introP2": "در میان بنیان‌گذاران این مجموعه، نام دکتر مهران رضایی به عنوان دانشمند برجسته و استاد تمام دانشگاه علم و صنعت و از چهره‌های شناخته‌شده جهانی در حوزه کاتالیست به چشم می‌خورد که بیش از ۲۰ سال سابقه مدیریت در بخش تحقیق و توسعه شرکت سرو را داراست. همچنین مهندس امیر هومن کریمی وثیق، مدیرعامل سابق شرکت سرو ـ اولین و بزرگ‌ترین شرکت تولیدکننده کاتالیست در صنایع نفت، گاز، پتروشیمی و فولاد کشور ـ با بیش از ۳۰ سال تجربه در حوزه تولید کاتالیست‌های صنعتی و خودرویی و همچنین صنایع لوازم خانگی، از ارکان اصلی شکل‌گیری این شرکت است.",
+        "introP3": "از دیگر اعضای مؤسس می‌توان به مهندس ملیحه باقری با ۱۰ سال سابقه در صنعت خودروسازی و ۱۵ سال فعالیت به عنوان معاون طرح و برنامه شرکت سرو در حوزه نفت و گاز اشاره کرد. همچنین مهندس علیرضا گلدار، با ۳۰ سال سابقه در تولید مبدل‌های کاتالیستی خودرو و سیستم‌های اگزوز و مدیرعامل شرکت آریا پاک مبدل، به عنوان یکی از پایه‌گذاران فنی این مجموعه حضور دارد.",
+        "introP4": "در کنار این افراد، دکتر قاسم کساییان نیز با ۸ سال سابقه فعالیت در واحد تحقیقات نفت و گاز شرکت سرو و ۷ سال تجربه در تولید مواد شیمیایی، چسب و رزین به عنوان یکی از ارکان علمی و فنی شرکت نقش‌آفرین است.",
+        "introP5": "این تیم نخبه و با‌تجربه با هدف ارتقای سطح کیفی کاتالیست‌های خودرویی، کاهش هزینه‌های تولید، و یکسان‌سازی استاندارد محصولات در همکاری با خودروسازان بزرگ کشور از جمله ایران‌خودرو، سایپا، کرمان‌خودرو و مدیران‌خودرو گرد هم آمده‌اند. ظرفیت فعلی تولید شرکت ۴۵۰٬۰۰۰ قطعه کاتالیست خودرو در سال است و همکاری‌های صنعتی آن با خودروسازان کشور آغاز شده است.",
+        "introP6": "در برنامه‌های آتی، شرکت کاتالیست رضایی قصد دارد طی دو سال آینده فعالیت خود را به صنایع پتروشیمی، پالایشگاه و فولاد گسترش دهد. با توجه به پیشینه درخشان موسسان و تجارب ارزشمند آنان در صنایع مرتبط، انتظار می‌رود این مجموعه بتواند افق‌های نوینی در توسعه فناوری‌های بومی کاتالیست و ارتقای کیفیت صنعتی کشور بگشاید.",
+        "introTitle": "معرفی شرکت",
+        "teamTitle": "تیم ما"
+      },
+      "team_card": {
+        "noImage": "تصویر موجود نیست"
+      },
+      "contact": {
+        "address": "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳ و ۹",
+        "addressLabel": "آدرس",
+        "backToHome": "بازگشت به خانه",
+        "callButton": "تماس تلفنی",
+        "detailsTitle": "راه‌های ارتباطی",
+        "email": "info@simurghchem.com",
+        "emailButton": "ارسال ایمیل",
+        "emailLabel": "ایمیل",
+        "emailPlaceholder": "example@email.com",
+        "factoryAddress": "قزوین، شهرک صنعتی کاسپین ۱، کمربندی دهخدا، خیابان شریعتی، شرکت سیمرغ",
+        "factoryAddressLabel": "آدرس کارخانه",
+        "formErrorMessage": "ارسال ناموفق بود. لطفاً دوباره تلاش کنید.",
+        "formSuccessMessage": "پیام شما با موفقیت ارسال شد.",
+        "formTitle": "فرم تماس",
+        "fullNameLabel": "نام و نام‌خانوادگی",
+        "fullNamePlaceholder": "محمد قاسمی",
+        "heroText": "برای مشاوره، استعلام محصول یا همکاری پژوهشی می‌توانید از فرم زیر، ایمیل و تلفن استفاده کنید.",
+        "heroTitle": "تماس با سیمرغ",
+        "hoursLabel": "ساعات پاسخ‌گویی",
+        "hoursValue": "شنبه تا چهارشنبه، ۹ تا ۱۷",
+        "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d337.68864414401844!2d51.398977205505076!3d35.75655921264343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2suk!4v1760302633624!5m2!1sen!2suk",
+        "messageLabel": "متن پیام",
+        "messagePlaceholder": "سلام...",
+        "phone1": "۰۲۱-۸۸۰۵۳۰۶۸",
+        "phone2": "۰۲۱-۸۸۰۵۳۰۶۹",
+        "phoneLabel": "تلفن",
+        "phonePlaceholder": "۰۹*********",
+        "postalCode": "۱۴۳۵۸۶۴۶۳۳",
+        "postalCodeLabel": "کد پستی:",
+        "sendingLabel": "در حال ارسال...",
+        "subjectLabel": "موضوع",
+        "subjectPlaceholder": "موضوع پیام",
+        "submitLabel": "ارسال پیام",
+        "successMsg": "پیام شما با موفقیت ارسال شد. به‌زودی با شما تماس می‌گیریم."
+      },
+      "devices": {
+        "heroText": "شرکت توسعه صنایع پیشرفته سیمرغ با هدف توسعه و بهینه‌سازی کاتالیست‌های خودرو، زیرساخت آزمایشگاهی مجهزی را در اختیار دارد که به‌طور خاص برای طراحی، ساخت و ارزیابی عملکرد این نوع کاتالیست‌ها به‌کار گرفته می‌شود. تجهیزات کلیدی و نقش آن‌ها در فرآیند توسعه کاتالیست خودرو عبارتند از:",
+        "heroTitle": "دستگاه‌ها و تجهیزات",
+        "noImage": "تصویر موجود نیست",
+        "summaryText": "ترکیب این تجهیزات آزمایشگاهی، شرکت توسعه صنایع پیشرفته سیمرغ را قادر می‌سازد تا کلیه مراحل طراحی، سنتز، ایجینگ، مشخصه‌یابی و تست عملکرد کاتالیست‌های خودرو را به‌صورت جامع و دقیق انجام دهد. این زیرساخت‌ها بستر مطمئنی برای تولید کاتالیست‌های نسل جدید با بازده بالا، طول عمر طولانی و انطباق کامل با استانداردهای بین‌المللی آلایندگی فراهم می‌سازد.",
+        "summaryTitle": "جمع‌بندی"
+      },
+      "footer": {
+        "address": "تهران، ونک، ملاصدرا، بین شیراز و شیخ بهایی، ساختمان ۱۵۰، طبقه ۳، طبقه ۹",
+        "ariaLabel": "پاورقی سایت توسعه مواد پیشرفته سیمرغ",
+        "brand": "توسعه مواد پیشرفته سیمرغ",
+        "contactHeading": "ارتباط با ما",
+        "copyrightSuffix": "همه حقوق محفوظ است.",
+        "email": "info@simurghchem.com",
+        "phone": "۰۲۱-۸۸۰۵۳۰۶۸",
+        "quickAccess": "دسترسی سریع",
+        "slogan": "پژوهش، توسعه و ارائه محصولات و خدمات در حوزه مواد پیشرفته",
+        "socialHeading": "شبکه‌های اجتماعی"
+      },
+      "navbar": {
+        "brand": "توسعه مواد پیشرفته سیمرغ",
+        "phone": "۰۲۱-۸۸۰۵۳۰۶۸"
+      },
+      "side": {
+        "copyRight": "همه حقوق محفوظ است.",
+        "footer": "© ۱۴۰۴ توسعه مواد پیشرفته سیمرغ",
+        "header": "منو"
+      },
+      "products": {
+        "title": "محصولات"
+      },
+      "product_detail": {
+        "backToProducts": "بازگشت به محصولات",
+        "currency": "تومان",
+        "notFound": "محصول یافت نشد",
+        "priceLabel": "قیمت"
+      },
+      "product_card": {
+        "currency": "تومان",
+        "noImage": "تصویر موجود نیست",
+        "priceLabel": "قیمت",
+        "viewLabel": "مشاهده محصول"
+      }
+    },
+    "en": {
+      "home": {
+        "contactButton": "Call us",
+        "contactCtaText": "Get in touch with us today.",
+        "contactCtaTitle": "Ready to start working together?",
+        "heroSubtitleLine1": "From research to product",
+        "heroSubtitleLine2": "Design, prototyping, and implementation of innovative solutions in advanced materials",
+        "heroTitle": "Simurgh Advanced Materials",
+        "introP1": "Simurgh Advanced Materials, a knowledge-based company, was established in 2024 with the aim of developing modern technologies in the production of various automotive catalysts, relying on more than two decades of experience of its founders in the petrochemical and steel catalyst industries of the country.",
+        "introP2": "With the support of domestic expertise, the use of the latest international standards, advanced machinery, and a specialized quality control laboratory, the company has defined its mission around improving air quality, increasing the efficiency of combustion engines, moving toward a green and sustainable industry, and advancing catalyst technologies for petrochemical, steel, and environmental applications.",
+        "introP3": "On the path of industrial development, Simurgh Advanced Materials—through high production capacity, precise quality control, adherence to global standards, and strong emphasis on research and innovation—has opened new horizons for participation in international markets. The company considers exporting its products to regional markets and beyond as one of its key strategic objectives.",
+        "introP4": "We firmly believe that the future of Iran’s automotive and advanced industries depends on quality, knowledge, and commitment. As an Iranian symbol in the catalyst industry, Simurgh is committed to keeping pace with global technologies and contributing significantly to Iran’s industrial growth and export-oriented development.",
+        "introTitle": "Company overview",
+        "productsCta": "All products",
+        "productsTitle": "Products",
+        "whyBullet1": "Backed by 20+ years of experience in petrochemical and steel catalysts",
+        "whyBullet2": "International standards, advanced machinery, and a specialized QC laboratory",
+        "whyBullet3": "Cleaner air, higher efficiency, and a greener industry",
+        "whyBullet4": "Export-oriented vision with presence in international markets",
+        "whyTitle": "Why Simurgh?"
+      },
+      "metadata": {
+        "about": "About Us",
+        "contact": "Contact Us",
+        "devices": "Devices & Equipment",
+        "home": "Home",
+        "notFound": "Product not found",
+        "products": "Products",
+        "title": "Simurgh Advanced Materials"
+      },
+      "about": {
+        "ctaButton": "Call us",
+        "ctaText": "For custom projects, technology transfer, or technical consulting, get in touch with us.",
+        "ctaTitle": "Ready to start a collaboration?",
+        "heroContactButton": "Contact us",
+        "heroProductsButton": "View products",
+        "heroText": "Simurgh Advanced Materials has been founded through the collaboration of experienced professors and managers in the oil, gas, petrochemical, steel, and automotive industries. Leveraging deep managerial and R&D experience, our current focus is on improving automotive catalysts, increasing production efficiency, and working closely with major car manufacturers.",
+        "heroTitle": "About Simurgh",
+        "highlightsDesc1": "Collaboration of senior experts in oil, gas, petrochemical, steel, and automotive sectors",
+        "highlightsDesc2": "Professors and industry leaders with decades of R&D and management experience",
+        "highlightsDesc3": "Annual capacity of 450,000 automotive catalysts and cooperation with major OEMs",
+        "highlightsTitle1": "Founded by leading experts",
+        "highlightsTitle2": "Scientific and industrial leadership",
+        "highlightsTitle3": "Automotive catalyst capacity",
+        "introP1": "Simurgh Advanced Materials was established through the consensus and collaboration of a group of leading experts in Iran’s catalyst industry. The company is the result of joint efforts by experienced specialists and managers in the oil, gas, petrochemical, steel, and automotive sectors, each of whom has played a significant role in the development of the country’s catalyst industry.",
+        "introP2": "Among the founders of this company, the name of Dr. Mehran Rezaei stands out as a distinguished scientist, full professor at Iran University of Science and Technology, and a well-known international figure in the field of catalysts, with more than 20 years of experience as R&D manager at Serv Co. In addition, Mr. Amir Hooman Karimi Vasigh, former CEO of Serv Co.—the first and largest producer of catalysts for the oil, gas, petrochemical, and steel industries in Iran—with over 30 years of experience in manufacturing industrial and automotive catalysts as well as home appliance components, is one of the key pillars in the establishment of this company.",
+        "introP3": "Other founding members include Ms. Malihe Bagheri, who has 10 years of experience in the automotive industry and 15 years of service as Deputy for Planning and Projects at Serv Co. in the oil and gas sector. Mr. Alireza Goldar, with 30 years of experience in manufacturing automotive catalytic converters and exhaust systems and CEO of Arya Pak Mobadel, is also present as one of the technical co-founders of this group.",
+        "introP4": "Alongside these figures, Dr. Ghasem Kasayian, with 8 years of experience in the oil and gas research unit of Serv Co. and 7 years of experience in the production of chemicals, adhesives, and resins, plays a key scientific and technical role within the company.",
+        "introP5": "This elite and experienced team has come together with the goal of improving the quality level of automotive catalysts, reducing production costs, and harmonizing product standards in collaboration with major domestic automakers such as Iran Khodro, SAIPA, Kerman Motor, and Modiran Khodro. The company’s current production capacity is 450,000 automotive catalysts per year, and its industrial cooperation with the country’s automakers has already begun.",
+        "introP6": "In its future plans, Rezaei Catalyst Company aims to expand its activities over the next two years into the petrochemical, refinery, and steel industries. Given the strong track record of the founders and their valuable experience in related sectors, it is expected that this group will open new horizons in the development of indigenous catalyst technologies and in enhancing the industrial quality level of the country.",
+        "introTitle": "Company overview",
+        "teamTitle": "Our team"
+      },
+      "team_card": {
+        "noImage": "Image not found"
+      },
+      "contact": {
+        "address": "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahai, Vanak, Tehran, Iran",
+        "addressLabel": "Address",
+        "backToHome": "Back to home",
+        "callButton": "Call us",
+        "detailsTitle": "Contact details",
+        "email": "info@simurghchem.com",
+        "emailButton": "Email us",
+        "emailLabel": "Email",
+        "emailPlaceholder": "example@email.com",
+        "factoryAddress": "Caspian Industrial Town 1, Dehkhoda ring road, Shariati Street, Simurgh Factory, Qazvin",
+        "factoryAddressLabel": "Factory address",
+        "formErrorMessage": "Sending failed. Please try again.",
+        "formSuccessMessage": "Message sent successfully.",
+        "formTitle": "Contact form",
+        "fullNameLabel": "Full name",
+        "fullNamePlaceholder": "John Doe",
+        "heroText": "For consultation, product inquiries, or research collaboration, you can use the form below, email, or phone.",
+        "heroTitle": "Contact Simurgh",
+        "hoursLabel": "Working hours",
+        "hoursValue": "Saturday to Wednesday, 9:00 – 17:00",
+        "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d337.68864414401844!2d51.398977205505076!3d35.75655921264343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2suk!4v1760302633624!5m2!1sen!2suk",
+        "messageLabel": "Message",
+        "messagePlaceholder": "Hello...",
+        "phone1": "021-88053068",
+        "phone2": "021-88053069",
+        "phoneLabel": "Phone",
+        "phonePlaceholder": "09xx xxxxxxx",
+        "postalCode": "1435864633",
+        "postalCodeLabel": "Postal code:",
+        "sendingLabel": "Sending...",
+        "subjectLabel": "Subject",
+        "subjectPlaceholder": "Message subject",
+        "submitLabel": "Send message",
+        "successMsg": "Your message has been sent successfully. We will contact you shortly."
+      },
+      "devices": {
+        "heroText": "Simurgh Advanced Industries Development Company maintains a well-equipped laboratory infrastructure dedicated to the development and optimisation of automotive catalysts. This setup is used specifically for the design, fabrication, and performance evaluation of these catalysts. The key equipment and their roles in the automotive catalyst development process are as follows:",
+        "heroTitle": "Devices & Equipment",
+        "noImage": "Image not found",
+        "summaryText": "The integration of these laboratory systems enables Simurgh Advanced Industries Development Company to carry out all stages of automotive catalyst development—design, synthesis, ageing, characterization, and performance testing—in a comprehensive and precise manner. This infrastructure provides a reliable platform for producing next-generation catalysts with high efficiency, long service life, and full compliance with international emission standards.",
+        "summaryTitle": "Conclusion"
+      },
+      "footer": {
+        "address": "Building 150, 3rd & 9th floors, Molla Sadra St., between Shiraz and Sheikh Bahaei, Vanak, Tehran, Iran",
+        "ariaLabel": "Footer of Simurgh Advanced Materials website",
+        "brand": "Simurgh Advanced Materials",
+        "contactHeading": "Contact us",
+        "copyrightSuffix": "All rights reserved.",
+        "email": "info@simurghchem.com",
+        "phone": "021-88053068",
+        "quickAccess": "Quick links",
+        "slogan": "Research, development, and delivery of products and services in advanced materials.",
+        "socialHeading": "Social media"
+      },
+      "navbar": {
+        "brand": "Simurgh Advanced Materials",
+        "phone": "021-88053068"
+      },
+      "side": {
+        "copyRight": "All rights reserved.",
+        "footer": "© 2025 Simurgh Advanced Materials",
+        "header": "Menu"
+      },
+      "products": {
+        "title": "Products"
+      },
+      "product_detail": {
+        "backToProducts": "Back to products",
+        "currency": "Toman",
+        "notFound": "Product not found",
+        "priceLabel": "Price"
+      },
+      "product_card": {
+        "currency": "Toman",
+        "noImage": "Image not found",
+        "priceLabel": "Price",
+        "viewLabel": "View product"
+      }
+    },
+    "tr": {
+      "home": {
+        "contactButton": "Telefon ile arayın",
+        "contactCtaText": "Bugün bizimle iletişime geçin.",
+        "contactCtaTitle": "İşbirliğine hazır mısınız?",
+        "heroSubtitleLine1": "Araştırmadan ürüne",
+        "heroSubtitleLine2": "İleri malzemeler alanında yenilikçi çözümlerin tasarımı, prototiplemesi ve uygulanması",
+        "heroTitle": "Simurgh İleri Malzemeler",
+        "introP1": "Simurgh İleri Malzemeler, bilgi tabanlı bir şirket olarak 2024 yılında, çeşitli otomotiv katalizörlerinin üretiminde modern teknolojilerin geliştirilmesi amacıyla; kurucularının ülkenin petrokimya ve çelik katalizör sanayilerindeki yirmi yılı aşkın tecrübesine dayanarak kurulmuştur.",
+        "introP2": "Şirket, yerli uzmanların bilgi birikimi, en güncel uluslararası standartlar, gelişmiş makineler ve uzman bir kalite kontrol laboratuvarı ile; hava kalitesinin iyileştirilmesi, içten yanmalı motorların verimliliğinin artırılması, yeşil ve sürdürülebilir sanayiye geçiş ve petrokimya, çelik ve çevresel uygulamalara yönelik katalizör teknolojilerinin geliştirilmesini temel misyonu olarak benimsemiştir.",
+        "introP3": "Endüstriyel gelişim yolunda Simurgh İleri Malzemeler; yüksek üretim kapasitesi, hassas kalite kontrolü, küresel standartlara bağlılığı ve araştırma-yenilik odaklı yaklaşımıyla uluslararası pazarlarda yeni ufuklar açmıştır. Şirket, ürünlerini bölge ülkelerine ve daha geniş pazarlara ihraç etmeyi temel stratejik hedeflerinden biri olarak görmektedir.",
+        "introP4": "Kalitenin, bilginin ve bağlılığın İran’ın otomotiv ve ileri sanayilerinin geleceğini belirlediğine inanıyoruz. Katalizör endüstrisinde İran’ın bir simgesi olarak Simurgh, küresel teknolojilerle eş zamanlı ilerlemeyi ve İran’ın sanayi gelişimi ile ihracata dayalı büyümesine etkili bir katkı sunmayı kendine görev edinmiştir.",
+        "introTitle": "Şirket tanıtımı",
+        "productsCta": "Tüm ürünler",
+        "productsTitle": "Ürünler",
+        "whyBullet1": "Kurucuların petrokimya ve çelik katalizörlerinde 20+ yıllık tecrübesi",
+        "whyBullet2": "Uluslararası standartlar, ileri makineler ve uzman kalite laboratuvarı",
+        "whyBullet3": "Daha temiz hava, daha yüksek verimlilik ve daha yeşil sanayi",
+        "whyBullet4": "İhracat odaklı yaklaşım ve uluslararası pazarlarda varlık",
+        "whyTitle": "Neden Simurgh?"
+      },
+      "metadata": {
+        "about": "Hakkımızda",
+        "contact": "İletişim",
+        "devices": "Cihazlar ve Ekipmanlar",
+        "home": "Ana Sayfa",
+        "notFound": "Ürün bulunamadı",
+        "products": "Ürünler",
+        "title": "Simurgh İleri Malzemeler"
+      },
+      "about": {
+        "ctaButton": "Telefon ile arayın",
+        "ctaText": "Özel projeler, teknoloji transferi veya teknik danışmanlık için bizimle iletişime geçin.",
+        "ctaTitle": "İşbirliğine hazır mısınız?",
+        "heroContactButton": "Bizimle iletişime geçin",
+        "heroProductsButton": "Ürünleri görüntüle",
+        "heroText": "Simurgh İleri Malzemeler, petrol, gaz, petrokimya, çelik ve otomotiv sektörlerinde deneyimli akademisyenler ve yöneticilerin iş birliğiyle kurulmuştur. Derin yönetim ve Ar-Ge tecrübesine dayanarak, bugün odağımız otomotiv katalizörlerinin iyileştirilmesi, üretim verimliliğinin artırılması ve büyük otomotiv üreticileriyle yakın çalışmaktır.",
+        "heroTitle": "Simurgh Hakkında",
+        "highlightsDesc1": "Petrol, gaz, petrokimya, çelik ve otomotiv alanlarında deneyimli uzmanların iş birliği",
+        "highlightsDesc2": "On yıllarca Ar-Ge ve yönetim tecrübesine sahip akademisyenler ve yöneticiler",
+        "highlightsDesc3": "Yıllık 450.000 otomotiv katalizörü üretim kapasitesi ve büyük üreticilerle işbirliği",
+        "highlightsTitle1": "Uzmanların ortak vizyonu",
+        "highlightsTitle2": "Bilimsel ve endüstriyel liderlik",
+        "highlightsTitle3": "Otomotiv katalizörü kapasitesi",
+        "introP1": "Simurgh İleri Malzemeler, İran’ın katalizör sanayisindeki önde gelen uzmanların ortak görüşü ve iş birliğiyle kurulmuştur. Şirket; petrol, gaz, petrokimya, çelik ve otomotiv sektörlerinde deneyimli uzmanlar ve yöneticilerin birlikte çalışmasının bir ürünüdür ve her biri ülkenin katalizör endüstrisinin gelişiminde önemli rol oynamıştır.",
+        "introP2": "Kurucular arasında, katalizör alanında dünya çapında tanınan bir isim olan, İran Bilim ve Teknoloji Üniversitesi’nde profesör ve önde gelen bilim insanı Dr. Mehran Rezaei’nin adı öne çıkmaktadır. Kendisi, Serv Şirketi’nin Ar-Ge biriminde 20 yılı aşkın yönetim tecrübesine sahiptir. Ayrıca, ülkenin petrol, gaz, petrokimya ve çelik endüstrilerinde ilk ve en büyük katalizör üreticisi olan Serv Şirketi’nin eski genel müdürü, endüstriyel ve otomotiv katalizörleri ile beyaz eşya bileşenleri üretiminde 30 yılı aşkın deneyime sahip olan Mühendis Amir Hooman Karimi Vasigh de şirketin oluşumundaki ana figürlerden biridir.",
+        "introP3": "Kurucu üyelerden bir diğeri, otomotiv sektöründe 10 yıllık deneyime ve Serv Şirketi’nde petrol ve gaz alanında 15 yıllık planlama ve proje müdür yardımcılığı geçmişine sahip olan Mühendis Malihe Bagheri’dir. Ayrıca, 30 yıllık otomotiv katalitik konvertör ve egzoz sistemi üretim tecrübesine sahip ve Arya Pak Mobadel şirketinin genel müdürü olan Mühendis Alireza Goldar da bu yapının teknik kurucularından biri olarak yer almaktadır.",
+        "introP4": "Bu isimlere ek olarak, Serv Şirketi’nin petrol ve gaz araştırma biriminde 8 yıllık deneyimi ve kimyasal maddeler, yapıştırıcılar ve reçineler üretiminde 7 yıllık tecrübesi bulunan Dr. Ghasem Kasayian da şirketin bilimsel ve teknik omurgalarından biri olarak önemli rol oynamaktadır.",
+        "introP5": "Bu seçkin ve deneyimli ekip; otomotiv katalizörlerinin kalite seviyesini yükseltmek, üretim maliyetlerini azaltmak ve ürün standartlarını birbiriyle uyumlu hale getirmek amacıyla, İran Khodro, SAIPA, Kerman Motor ve Modiran Khodro gibi büyük yerli otomotiv üreticileriyle iş birliği içinde bir araya gelmiştir. Şirketin mevcut üretim kapasitesi yılda 450.000 adet otomotiv katalizörüdür ve yerli otomotiv üreticileriyle sanayi iş birlikleri başlamıştır.",
+        "introP6": "Gelecek planları çerçevesinde Rezaei Catalyst Şirketi, önümüzdeki iki yıl içinde faaliyetlerini petrokimya, rafineri ve çelik endüstrilerine genişletmeyi hedeflemektedir. Kurucuların parlak geçmişleri ve ilgili sektörlerdeki değerli deneyimleri göz önüne alındığında, bu oluşumun yerli katalizör teknolojilerinin geliştirilmesi ve ülkenin sanayi kalitesinin yükseltilmesi konusunda yeni ufuklar açması beklenmektedir.",
+        "introTitle": "Şirket tanıtımı",
+        "teamTitle": "Ekibimiz"
+      },
+      "team_card": {
+        "noImage": "Görüntü bulunamadı"
+      },
+      "contact": {
+        "address": "İran, Tahran, Vanak, Molla Sadra Caddesi, Şiraz ve Şeyh Bahayi arası, 150 No’lu bina, 3. ve 9. kat",
+        "addressLabel": "Adres",
+        "backToHome": "Ana sayfaya dön",
+        "callButton": "Bizi arayın",
+        "detailsTitle": "İletişim bilgileri",
+        "email": "info@simurghchem.com",
+        "emailButton": "E-posta gönder",
+        "emailLabel": "E-posta",
+        "emailPlaceholder": "example@email.com",
+        "factoryAddress": "Kazvin, Kaspian Sanayi Bölgesi 1, Dehkhoda çevre yolu, Şeriati Caddesi, Simurgh Fabrikası",
+        "factoryAddressLabel": "Fabrika adresi",
+        "formErrorMessage": "Gönderme başarısız. Lütfen tekrar deneyin.",
+        "formSuccessMessage": "Mesajınız başarıyla gönderildi.",
+        "formTitle": "İletişim formu",
+        "fullNameLabel": "Ad Soyad",
+        "fullNamePlaceholder": "Ahmet Yılmaz",
+        "heroText": "Danışmanlık, ürün talepleri veya araştırma iş birlikleri için aşağıdaki formu, e-posta veya telefonu kullanabilirsiniz.",
+        "heroTitle": "Simurgh ile İletişim",
+        "hoursLabel": "Çalışma saatleri",
+        "hoursValue": "Cumartesi – Çarşamba, 09:00 – 17:00",
+        "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d337.68864414401844!2d51.398977205505076!3d35.75655921264343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2suk!4v1760302633624!5m2!1sen!2suk",
+        "messageLabel": "Mesaj",
+        "messagePlaceholder": "Merhaba...",
+        "phone1": "021-88053068",
+        "phone2": "021-88053069",
+        "phoneLabel": "Telefon",
+        "phonePlaceholder": "09xx xxxxxxx",
+        "postalCode": "1435864633",
+        "postalCodeLabel": "Posta kodu:",
+        "sendingLabel": "Gönderiliyor...",
+        "subjectLabel": "Konu",
+        "subjectPlaceholder": "Mesaj konusu",
+        "submitLabel": "Mesaj gönder",
+        "successMsg": "Mesajınız başarıyla gönderildi. En kısa sürede sizinle iletişime geçeceğiz."
+      },
+      "devices": {
+        "heroText": "Simurgh İleri Endüstriler Geliştirme Şirketi, otomotiv katalizörlerinin geliştirilmesi ve optimize edilmesi amacıyla, özellikle bu tür katalizörlerin tasarımı, üretimi ve performans değerlendirmesi için kullanılan donanımlı bir laboratuvar altyapısına sahiptir. Otomotiv katalizörü geliştirme sürecinde kullanılan temel ekipmanlar ve bu ekipmanların rolleri aşağıda sunulmaktadır:",
+        "heroTitle": "Cihazlar ve Ekipmanlar",
+        "noImage": "Görüntü bulunamadı",
+        "summaryText": "Bu laboratuvar ekipmanlarının bir araya gelmesi, Simurgh İleri Endüstriler Geliştirme Şirketi’nin otomotiv katalizörlerinin tasarımı, sentezi, yaşlandırılması, karakterizasyonu ve performans testlerinin tüm aşamalarını kapsamlı ve hassas bir şekilde gerçekleştirmesini mümkün kılmaktadır. Bu altyapı, yüksek verimlilik, uzun ömür ve uluslararası emisyon standartlarıyla tam uyumlu yeni nesil katalizörlerin üretimi için güvenilir bir zemin oluşturmaktadır.",
+        "summaryTitle": "Genel Değerlendirme"
+      },
+      "footer": {
+        "address": "Bina 150, 3. ve 9. kat, Molla Sadra Caddesi, Şiraz ve Şeyh Bahaei arasında, Vanak, Tahran, İran",
+        "ariaLabel": "Simurgh İleri Malzemeler web sitesinin altbilgisi",
+        "brand": "Simurgh İleri Malzemeler",
+        "contactHeading": "Bizimle iletişime geçin",
+        "copyrightSuffix": "Tüm hakları saklıdır.",
+        "email": "info@simurghchem.com",
+        "phone": "021-88053068",
+        "quickAccess": "Hızlı erişim",
+        "slogan": "İleri malzemeler alanında araştırma, geliştirme ve ürün/hizmet sunumu.",
+        "socialHeading": "Sosyal medya"
+      },
+      "navbar": {
+        "brand": "Simurgh İleri Malzemeler",
+        "phone": "021-88053068"
+      },
+      "side": {
+        "copyRight": "Tüm hakları saklıdır.",
+        "footer": "© 2025 Simurgh İleri Malzemeler",
+        "header": "Menü"
+      },
+      "products": {
+        "title": "Ürünler"
+      },
+      "product_detail": {
+        "backToProducts": "Ürünlere dön",
+        "currency": "Toman",
+        "notFound": "Ürün bulunamadı",
+        "priceLabel": "Fiyat"
+      },
+      "product_card": {
+        "currency": "Tümen",
+        "noImage": "Görüntü bulunamadı",
+        "priceLabel": "Fiyat",
+        "viewLabel": "Ürünü görüntüle"
+      }
+    }
+  },
+  "team": {
+    "fa": [
+      {
+        "id": 1,
+        "slug": "eng-amir-hooman-karimi-vasiq",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "fa",
+          "full_name": "مهندس امیرهومن کریمی وثیق",
+          "role": "مدیر عامل و نائب رییس هیئت مدیره",
+          "bio": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "dr-mehran-rezaei",
+        "image_url": "",
+        "is_lead": true,
+        "translation": {
+          "language": "fa",
+          "full_name": "دکتر مهران رضایی",
+          "role": "رییس هیئت مدیره و معاونت تحقیق توسعه و کیفیت",
+          "bio": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "dr-ghasem-kasaeian",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "fa",
+          "full_name": "دکتر قاسم کساییان",
+          "role": "عضو هیئت مدیره",
+          "bio": ""
+        }
+      },
+      {
+        "id": 4,
+        "slug": "eng-maliheh-khorram-bagheri",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "fa",
+          "full_name": "مهندس ملیحه خرم باقری",
+          "role": "عضو هیئت مدیره و معاونت اجرایی",
+          "bio": ""
+        }
+      },
+      {
+        "id": 5,
+        "slug": "eng-alireza-goldar",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "fa",
+          "full_name": "مهندس علیرضا گلدار",
+          "role": "عضو هیئت مدیره",
+          "bio": ""
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": 1,
+        "slug": "eng-amir-hooman-karimi-vasiq",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "en",
+          "full_name": "Eng. Amir Hooman Karimi Vasiq",
+          "role": "Chief Executive Officer (CEO) & Vice Chairman of the Board",
+          "bio": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "dr-mehran-rezaei",
+        "image_url": "",
+        "is_lead": true,
+        "translation": {
+          "language": "en",
+          "full_name": "Dr. Mehran Rezaei‍",
+          "role": "Chairman of the Board & Vice President of R&D and Quality",
+          "bio": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "dr-ghasem-kasaeian",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "en",
+          "full_name": "Dr. Ghasem Kasaeian",
+          "role": "Board Member",
+          "bio": ""
+        }
+      },
+      {
+        "id": 4,
+        "slug": "eng-maliheh-khorram-bagheri",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "en",
+          "full_name": "Eng. Maliheh Khorram Bagheri",
+          "role": "Board Member & Executive Vice President",
+          "bio": ""
+        }
+      },
+      {
+        "id": 5,
+        "slug": "eng-alireza-goldar",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "en",
+          "full_name": "Eng. Alireza Goldar",
+          "role": "Board Member",
+          "bio": ""
+        }
+      }
+    ],
+    "tr": [
+      {
+        "id": 1,
+        "slug": "eng-amir-hooman-karimi-vasiq",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "tr",
+          "full_name": "Müh. Amir Hooman Karimi Vasiq",
+          "role": "Genel Müdür (CEO) ve Yönetim Kurulu Başkan Yardımcısı",
+          "bio": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "dr-mehran-rezaei",
+        "image_url": "",
+        "is_lead": true,
+        "translation": {
+          "language": "tr",
+          "full_name": "Dr. Mehran Rezaei",
+          "role": "Yönetim Kurulu Başkanı ve Ar-Ge ve Kalite’den Sorumlu Genel Müdür Yardımcısı",
+          "bio": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "dr-ghasem-kasaeian",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "tr",
+          "full_name": "Dr. Ghasem Kasaeian",
+          "role": "Yönetim Kurulu Üyesi",
+          "bio": ""
+        }
+      },
+      {
+        "id": 4,
+        "slug": "eng-maliheh-khorram-bagheri",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "tr",
+          "full_name": "Müh. Maliheh Khorram Bagheri",
+          "role": "Yönetim Kurulu Üyesi ve İcra Kurulu Başkan Yardımcısı",
+          "bio": ""
+        }
+      },
+      {
+        "id": 5,
+        "slug": "eng-alireza-goldar",
+        "image_url": "",
+        "is_lead": false,
+        "translation": {
+          "language": "tr",
+          "full_name": "Müh. Alireza Goldar",
+          "role": "Yönetim Kurulu Üyesi",
+          "bio": ""
+        }
+      }
+    ]
+  },
+  "devices": {
+    "fa": [
+      {
+        "id": 1,
+        "slug": "icp-inductively-coupled-plasma",
+        "image_url": "/images/devices/icp.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "ICP — Inductively Coupled Plasma",
+          "description": "برای آنالیز کمی و کیفی فلزات گران‌بها مانند پلاتین، پالادیوم و رودیم استفاده می‌شود. این دستگاه امکان کنترل دقیق بارگذاری فلزات فعال و بررسی یکنواختی آن‌ها بر روی پایه کاتالیستی را فراهم می‌کند."
+        }
+      },
+      {
+        "id": 2,
+        "slug": "nitrogen-adsorption-bet-analyzer",
+        "image_url": "/images/devices/bet.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "دستگاه جذب سطحی نیتروژن (BET)",
+          "description": "برای اندازه‌گیری سطح ویژه، حجم و توزیع اندازه حفرات پایه‌های آلومینایی یا زیرکونیایی به‌کار می‌رود. این اطلاعات برای دستیابی به پراکندگی بهینه فلزات گران‌بها و عملکرد بهتر کاتالیست خودرو حیاتی است."
+        }
+      },
+      {
+        "id": 3,
+        "slug": "engine-exhaust-gas-analyzer",
+        "image_url": "/images/devices/horiba.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "دستگاه گاز آنالایزر خروجی موتور",
+          "description": "غلظت هیدروکربن‌های نسوخته (HC)، مونوکسیدکربن (CO)، اکسیدهای نیتروژن (NOx) و دی‌اکسیدکربن (CO₂) را در جریان گازهای خروجی موتور اندازه‌گیری می‌کند. این نتایج شاخصی مستقیم از کارایی کاتالیست سه‌راهه هستند."
+        }
+      },
+      {
+        "id": 4,
+        "slug": "light-off-temperature-measurement-system",
+        "image_url": "/images/devices/furnace.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "سیستم اندازه‌گیری دمای Light-off",
+          "description": "برای تعیین دمای آغاز واکنش‌های کاتالیستی در حذف آلاینده‌ها استفاده می‌شود. پایین‌تر بودن دمای Light-off نشان‌دهنده کارایی بالاتر کاتالیست در شرایط استارت سرد موتور است."
+        }
+      },
+      {
+        "id": 5,
+        "slug": "chemisorption-system-and-tpr-tpd-tests",
+        "image_url": "/images/devices/tpr.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "سیستم جذب شیمیایی و آزمون‌های TPR–TPD",
+          "description": "جهت بررسی ویژگی‌های اکسیداسیون–احیای فلزات و تعیین تعداد و قدرت سایت‌های فعال سطحی استفاده می‌شود. این نتایج مبنای طراحی ترکیب‌های پایدار و مقاوم در برابر مسمومیت و سینترینگ هستند."
+        }
+      },
+      {
+        "id": 6,
+        "slug": "catalyst-pressure-drop-measurement-system",
+        "image_url": "/images/devices/psa.jpg",
+        "translation": {
+          "language": "fa",
+          "name": "سیستم اندازه‌گیری افت فشار کاتالیست",
+          "description": "برای ارزیابی هیدرودینامیک و افت فشار در مونولیت‌های کاتالیستی به‌کار می‌رود. این سیستم کمک می‌کند طراحی کانال‌های مونولیت به گونه‌ای باشد که کمترین افت فشار و بیشترین بازده جریان گاز حاصل شود."
+        }
+      },
+      {
+        "id": 7,
+        "slug": "catalyst-ageing-system-under-various-atmospheres",
+        "image_url": "",
+        "translation": {
+          "language": "fa",
+          "name": "سیستم ایجینگ کاتالیست تحت اتمسفرهای مختلف",
+          "description": "این سیستم امکان شبیه‌سازی شرایط سخت عملیاتی (مانند دماهای بالا، حضور بخار آب و گازهای واکنش‌گر مختلف) را فراهم می‌سازد. با استفاده از آن، می‌توان پایداری و طول عمر کاتالیست را ارزیابی و فرایند بهبود فرمولاسیون را هدایت کرد."
+        }
+      },
+      {
+        "id": 8,
+        "slug": "laboratory-furnaces",
+        "image_url": "",
+        "translation": {
+          "language": "fa",
+          "name": "انواع کوره‌های آزمایشگاهی",
+          "description": "مجموعه‌ای از کوره‌های آزمایشگاهی با قابلیت کنترل دقیق دما برای عملیات حرارتی، کلسیناسیون، احیا و تثبیت ساختار کاتالیست‌ها به‌کار گرفته می‌شوند. این کوره‌ها نقش اساسی در آماده‌سازی و فعال‌سازی کاتالیست‌های خودرو دارند."
+        }
+      },
+      {
+        "id": 9,
+        "slug": "laser-particle-size-analyzer",
+        "image_url": "",
+        "translation": {
+          "language": "fa",
+          "name": "لیزر پارتیکل سایز آنالایزر (Laser Particle Size Analyzer)",
+          "description": "برای اندازه‌گیری دقیق توزیع اندازه ذرات پودرهای کاتالیستی و پایه‌ها مورد استفاده قرار می‌گیرد. کنترل توزیع ذرات برای دستیابی به خواص فیزیکی مناسب، افت فشار بهینه و افزایش سطح تماس در کاتالیست خودرو اهمیت بالایی دارد."
+        }
+      },
+      {
+        "id": 10,
+        "slug": "rotational-viscometer",
+        "image_url": "",
+        "translation": {
+          "language": "fa",
+          "name": "ویسکومتر چرخشی (Rotational Viscometer)",
+          "description": "این دستگاه برای اندازه‌گیری ویسکوزیته دوغاب‌های پوشش‌دهی (Washcoat slurry) استفاده می‌شود. کنترل دقیق ویسکوزیته در فرایند پوشش‌دهی مونولیت‌ها ضروری است تا ضخامت لایه یکنواخت و چسبندگی مناسب پوشش تضمین شود."
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": 1,
+        "slug": "icp-inductively-coupled-plasma",
+        "image_url": "/images/devices/icp.jpg",
+        "translation": {
+          "language": "en",
+          "name": "ICP — Inductively Coupled Plasma",
+          "description": "Used for quantitative and qualitative analysis of precious metals such as platinum, palladium and rhodium. This instrument enables precise control of noble metal loading and assessment of their uniform distribution on the catalyst support."
+        }
+      },
+      {
+        "id": 2,
+        "slug": "nitrogen-adsorption-bet-analyzer",
+        "image_url": "/images/devices/bet.jpg",
+        "translation": {
+          "language": "en",
+          "name": "Nitrogen Adsorption (BET) Analyzer",
+          "description": "Used to measure specific surface area, pore volume and pore size distribution of alumina- or zirconia-based supports. These data are essential for achieving optimal noble metal dispersion and ensuring superior performance of automotive catalysts."
+        }
+      },
+      {
+        "id": 3,
+        "slug": "engine-exhaust-gas-analyzer",
+        "image_url": "/images/devices/horiba.jpg",
+        "translation": {
+          "language": "en",
+          "name": "Engine Exhaust Gas Analyzer",
+          "description": "Measures the concentration of unburned hydrocarbons (HC), carbon monoxide (CO), nitrogen oxides (NOx) and carbon dioxide (CO₂) in the engine exhaust stream. These results provide a direct indicator of three-way catalyst efficiency."
+        }
+      },
+      {
+        "id": 4,
+        "slug": "light-off-temperature-measurement-system",
+        "image_url": "/images/devices/furnace.jpg",
+        "translation": {
+          "language": "en",
+          "name": "Light-off Temperature Measurement System",
+          "description": "Used to determine the light-off temperature, i.e. the temperature at which catalytic reactions for pollutant conversion start. A lower light-off temperature reflects higher catalyst activity under cold-start engine conditions."
+        }
+      },
+      {
+        "id": 5,
+        "slug": "chemisorption-system-and-tpr-tpd-tests",
+        "image_url": "/images/devices/tpr.jpg",
+        "translation": {
+          "language": "en",
+          "name": "Chemisorption System and TPR–TPD Tests",
+          "description": "Used to study the redox behaviour of metals and to determine the number and strength of active surface sites. These results form the basis for designing stable catalyst formulations with high resistance to poisoning and sintering."
+        }
+      },
+      {
+        "id": 6,
+        "slug": "catalyst-pressure-drop-measurement-system",
+        "image_url": "/images/devices/psa.jpg",
+        "translation": {
+          "language": "en",
+          "name": "Catalyst Pressure Drop Measurement System",
+          "description": "Used to evaluate hydrodynamics and pressure drop across catalytic monoliths. The system helps optimise monolith channel design so that minimum pressure drop and maximum gas flow efficiency are achieved."
+        }
+      },
+      {
+        "id": 7,
+        "slug": "catalyst-ageing-system-under-various-atmospheres",
+        "image_url": "",
+        "translation": {
+          "language": "en",
+          "name": "Catalyst Ageing System under Various Atmospheres",
+          "description": "This system makes it possible to simulate harsh operating conditions, such as high temperatures, water vapour and different reactive gas atmospheres. It is used to assess catalyst durability and to guide the refinement of catalyst formulations."
+        }
+      },
+      {
+        "id": 8,
+        "slug": "laboratory-furnaces",
+        "image_url": "",
+        "translation": {
+          "language": "en",
+          "name": "Laboratory Furnaces",
+          "description": "A set of laboratory furnaces with precise temperature control, used for heat treatment, calcination, reduction and structural stabilisation of catalysts. These furnaces play a key role in preparing and activating automotive catalysts."
+        }
+      },
+      {
+        "id": 9,
+        "slug": "laser-particle-size-analyzer",
+        "image_url": "",
+        "translation": {
+          "language": "en",
+          "name": "Laser Particle Size Analyzer",
+          "description": "Used for accurate measurement of particle size distribution of catalyst powders and supports. Controlling particle size distribution is crucial for achieving suitable physical properties, optimal pressure drop and increased contact surface area in automotive catalysts."
+        }
+      },
+      {
+        "id": 10,
+        "slug": "rotational-viscometer",
+        "image_url": "",
+        "translation": {
+          "language": "en",
+          "name": "Rotational Viscometer",
+          "description": "This instrument measures the viscosity of washcoat slurries. Precise control of slurry viscosity is essential in monolith coating to ensure uniform layer thickness and proper adhesion of the coating."
+        }
+      }
+    ],
+    "tr": [
+      {
+        "id": 1,
+        "slug": "icp-inductively-coupled-plasma",
+        "image_url": "/images/devices/icp.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "ICP — İndüktif Eşleşmiş Plazma (ICP)",
+          "description": "Platin, paladyum ve rodyum gibi değerli metallerin nicel ve nitel analizinde kullanılır. Bu cihaz, asil metal yüklemesinin hassas şekilde kontrol edilmesini ve katalizör taşıyıcı üzerindeki homojen dağılımının değerlendirilmesini sağlar."
+        }
+      },
+      {
+        "id": 2,
+        "slug": "nitrogen-adsorption-bet-analyzer",
+        "image_url": "/images/devices/bet.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "Azot Adsorpsiyon (BET) Analiz Cihazı",
+          "description": "Alümina veya zirkonya esaslı taşıyıcıların özgül yüzey alanı, gözenek hacmi ve gözenek boyutu dağılımının ölçülmesinde kullanılır. Bu veriler, asil metallerin optimum dağılımını sağlamak ve otomotiv katalizörlerinin üstün performansını garanti etmek için kritik öneme sahiptir."
+        }
+      },
+      {
+        "id": 3,
+        "slug": "engine-exhaust-gas-analyzer",
+        "image_url": "/images/devices/horiba.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "Motor Egzoz Gazı Analizörü",
+          "description": "Egzoz gazı akışında yanmamış hidrokarbonlar (HC), karbon monoksit (CO), azot oksitler (NOx) ve karbondioksit (CO₂) konsantrasyonlarını ölçer. Bu ölçümler, üç yollu katalizör performansının doğrudan bir göstergesidir."
+        }
+      },
+      {
+        "id": 4,
+        "slug": "light-off-temperature-measurement-system",
+        "image_url": "/images/devices/furnace.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "Light-off Sıcaklığı Ölçüm Sistemi",
+          "description": "Kirleticilerin katalitik dönüşümünün başladığı sıcaklığı belirlemek için kullanılır. Daha düşük light-off sıcaklığı, soğuk motor çalıştırma koşullarında daha yüksek katalizör aktivitesine işaret eder."
+        }
+      },
+      {
+        "id": 5,
+        "slug": "chemisorption-system-and-tpr-tpd-tests",
+        "image_url": "/images/devices/tpr.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "Kemisorpsiyon Sistemi ve TPR–TPD Testleri",
+          "description": "Metallerin redoks davranışını incelemek ve aktif yüzey bölgelerinin sayısı ile gücünü belirlemek amacıyla kullanılır. Elde edilen sonuçlar, zehirlenmeye ve sinterleşmeye karşı yüksek dayanımlı katalizör formülasyonlarının tasarlanmasına temel oluşturur."
+        }
+      },
+      {
+        "id": 6,
+        "slug": "catalyst-pressure-drop-measurement-system",
+        "image_url": "/images/devices/psa.jpg",
+        "translation": {
+          "language": "tr",
+          "name": "Katalizör Basınç Düşümü Ölçüm Sistemi",
+          "description": "Katalitik monolitlerde hidrodinamik davranışı ve basınç düşümünü değerlendirmek için kullanılır. Sistem, minimum basınç kaybı ve maksimum gaz akış verimliliği sağlayacak kanal tasarımlarının optimize edilmesine yardımcı olur."
+        }
+      },
+      {
+        "id": 7,
+        "slug": "catalyst-ageing-system-under-various-atmospheres",
+        "image_url": "",
+        "translation": {
+          "language": "tr",
+          "name": "Farklı Atmosferlerde Katalizör Yaşlandırma Sistemi",
+          "description": "Yüksek sıcaklıklar, su buharı ve farklı reaktif gaz atmosferleri gibi zorlu çalışma koşullarının simülasyonunu mümkün kılar. Katalizör dayanıklılığının değerlendirilmesinde ve formülasyonların iyileştirilmesinde kullanılır."
+        }
+      },
+      {
+        "id": 8,
+        "slug": "laboratory-furnaces",
+        "image_url": "",
+        "translation": {
+          "language": "tr",
+          "name": "Laboratuvar Fırınları",
+          "description": "Isıl işlem, kalsinasyon, indirgeme ve yapısal stabilizasyon işlemlerinde kullanılan, hassas sıcaklık kontrollü laboratuvar fırınlarıdır. Otomotiv katalizörlerinin hazırlanması ve aktive edilmesinde kritik rol oynarlar."
+        }
+      },
+      {
+        "id": 9,
+        "slug": "laser-particle-size-analyzer",
+        "image_url": "",
+        "translation": {
+          "language": "tr",
+          "name": "Lazer Parçacık Boyutu Analizörü",
+          "description": "Katalizör tozlarının ve taşıyıcıların parçacık boyutu dağılımının hassas ölçümünde kullanılır. Uygun fiziksel özelliklerin, optimum basınç düşümünün ve artan temas yüzeyinin sağlanması açısından büyük önem taşır."
+        }
+      },
+      {
+        "id": 10,
+        "slug": "rotational-viscometer",
+        "image_url": "",
+        "translation": {
+          "language": "tr",
+          "name": "Döner Viskozimetre",
+          "description": "Washcoat bulamaçlarının viskozitesini ölçmek için kullanılır. Monolit kaplama sürecinde, kaplama kalınlığının homojenliği ve kaplamanın yüzeye doğru şekilde tutunması için viskozitenin hassas kontrolü gereklidir."
+        }
+      }
+    ]
+  },
+  "products": {
+    "fa": [
+      {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۱۰۱",
+          "short_description": "کاتاباکس با قطر ۱۰۱ میلی‌متر",
+          "description": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۹۷",
+          "short_description": "کاتاباکس با قطر ۹۷ میلی‌متر",
+          "description": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۱۱۸",
+          "short_description": "کاتاباکس با قطر ۱۱۸ میلی‌متر",
+          "description": ""
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 101",
+          "short_description": "Catalytic converter housing (Catabox) – 101 mm diameter",
+          "description": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 97",
+          "short_description": "Catalytic converter housing (Catabox) – 97 mm diameter",
+          "description": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 118",
+          "short_description": "Catalytic converter housing (Catabox) – 118 mm diameter",
+          "description": ""
+        }
+      }
+    ],
+    "tr": [
+      {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 101",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 101 mm çap",
+          "description": ""
+        }
+      },
+      {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 97",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 97 mm çap",
+          "description": ""
+        }
+      },
+      {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 118",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 118 mm çap",
+          "description": ""
+        }
+      }
+    ]
+  },
+  "productDetails": {
+    "fa": {
+      "catabox-101": {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۱۰۱",
+          "short_description": "کاتاباکس با قطر ۱۰۱ میلی‌متر",
+          "description": ""
+        }
+      },
+      "catabox-97": {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۹۷",
+          "short_description": "کاتاباکس با قطر ۹۷ میلی‌متر",
+          "description": ""
+        }
+      },
+      "catabox-118": {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "fa",
+          "name": "کاتاباکس قطر ۱۱۸",
+          "short_description": "کاتاباکس با قطر ۱۱۸ میلی‌متر",
+          "description": ""
+        }
+      }
+    },
+    "en": {
+      "catabox-101": {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 101",
+          "short_description": "Catalytic converter housing (Catabox) – 101 mm diameter",
+          "description": ""
+        }
+      },
+      "catabox-97": {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 97",
+          "short_description": "Catalytic converter housing (Catabox) – 97 mm diameter",
+          "description": ""
+        }
+      },
+      "catabox-118": {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "en",
+          "name": "Catabox Diameter 118",
+          "short_description": "Catalytic converter housing (Catabox) – 118 mm diameter",
+          "description": ""
+        }
+      }
+    },
+    "tr": {
+      "catabox-101": {
+        "id": 1,
+        "slug": "catabox-101",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 101",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 101 mm çap",
+          "description": ""
+        }
+      },
+      "catabox-97": {
+        "id": 2,
+        "slug": "catabox-97",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 97",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 97 mm çap",
+          "description": ""
+        }
+      },
+      "catabox-118": {
+        "id": 3,
+        "slug": "catabox-118",
+        "image_url": "/images/products/catabox.jpg",
+        "price": "0",
+        "translation": {
+          "language": "tr",
+          "name": "Catabox Çap 118",
+          "short_description": "Katalitik konvertör muhafazası (Catabox) – 118 mm çap",
+          "description": ""
+        }
+      }
+    }
+  }
+}
