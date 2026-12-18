@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "predev": "node scripts/fetch-data.js",
+    "dev": "next dev",
+    "prebuild": "node scripts/fetch-data.js",
     "build": "next build",
-    "start": "next start",
-    "export": "next export"
+    "start": "serve out --listen tcp://127.0.0.1:3000 --no-clipboard",
+    "data:refresh": "node --env-file-if-exists=.env.local scripts/fetch-data.js --refresh",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "framer-motion": "^12.23.24",
@@ -19,12 +22,11 @@
     "@types/node": "24.6.2",
     "@types/react": "19.2.0",
     "daisyui": "^5.1.26",
+    "serve": "14.2.8",
     "tailwindcss": "^4.1.14",
     "typescript": "5.9.3"
   },
-  "scripts": {
-    "prebuild": "node scripts/fetch-data.js",
-    "build": "next build",
-    "dev": "next dev"
+  "engines": {
+    "node": ">=22.9.0"
   }
 }

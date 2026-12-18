@@ -83,10 +83,13 @@ Language-specific content is separated from reusable interface components to sim
 
 Install:
 
-* Node.js
+* Node.js 22.9+ (a maintained LTS release is recommended)
 * npm
 
-A recent LTS version of Node.js is recommended.
+The public repository includes `content/static-data.json`, a public content
+snapshot used by both server and client components. You can browse and build
+the site without access to the private backend. The contact form still needs
+a configured backend API to submit messages.
 
 ### Clone the Repository
 
@@ -98,7 +101,7 @@ cd Simorgh-Website-Summer-Fall-1404
 ### Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Run the Development Server
@@ -129,6 +132,40 @@ Run the production server:
 npm start
 ```
 
+This project uses Next.js static export (`output: "export"`). `npm run build`
+generates the deployable `out/` directory. `npm start` serves that directory
+at `http://127.0.0.1:3000` for local preview; it does not run a Next.js server.
+Rebuild after changing source code, environment variables, or snapshot data.
+For deployment, publish the contents of `out/` to a static host such as Nginx
+or Apache, preserving its directory structure.
+
+### Refreshing content from the backend (optional)
+
+Normal `dev` and `build` commands validate the committed snapshot without
+fetching from the API or overwriting its contents. To refresh it deliberately:
+
+```bash
+cp .env.example .env.local
+# Set API_URL or NEXT_PUBLIC_API_URL in .env.local to the intended API origin.
+npm run data:refresh
+npm run build
+```
+
+`API_URL` is used by the refresh script; `NEXT_PUBLIC_API_URL` is also visible
+to the browser and is used by the contact form. Do not put credentials in the
+public variable. The refresh is all-or-nothing: a failed request exits with an
+error and preserves the previous snapshot. Review the snapshot diff before
+committing updated public content.
+
+### Regression tests
+
+```bash
+npm test
+```
+
+The tests use a local mock API to verify that ordinary builds preserve the
+snapshot and that unsuccessful refreshes cannot replace it with empty data.
+
 ---
 
 ## 🔌 Backend
@@ -140,7 +177,7 @@ The following items are maintained separately and are intentionally excluded:
 * Backend source code
 * Database configuration
 * API credentials
-* Environment variables
+* Secret environment-variable values
 * Deployment secrets
 * Private organizational data
 
