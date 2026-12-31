@@ -1,199 +1,88 @@
-# Simorgh Advanced Materials Website
+# Simorgh Advanced Materials — Public Frontend
 
-**Frontend implementation of a responsive, three-language corporate website built with Next.js, React, and Tailwind CSS.**
+A responsive corporate website built with **Next.js, React, JavaScript and
+Tailwind CSS**, with Persian, English and Turkish routes.
 
-[Live Website](https://simurghchem.com/)
+Developed by **Sara Ghazavi** for Simorgh Advanced Materials.
 
-> Developed by *Sara Ghazavi*
+[Company website](https://simurghchem.com/) ·
+[Development guide](docs/development.md) ·
+[Project scope and screenshots](docs/project-overview.md)
 
----
+## Project scope
 
-## 📝 Overview
+This repository publishes a static frontend snapshot of the company website.
+It demonstrates multilingual routing, Persian RTL and English/Turkish LTR
+layouts, reusable components, product pages, laboratory equipment, company and
+team information, responsive navigation and a contact interface.
 
-This repository contains the **frontend application** for the Simorgh Advanced Materials corporate website.
+The company website linked above is maintained separately and can evolve
+independently of this public snapshot. The backend, database, private
+administration and production configuration are maintained separately.
 
-The website was designed and developed to present the company's products, laboratory equipment, services, organizational information, and contact details through a modern and responsive interface.
+| In this public checkout | Requires a separately configured backend |
+| --- | --- |
+| Browse and build pages using committed public content | Submit contact messages |
+| Generate and preview a static `out/` directory | Deliberately refresh the public content snapshot |
 
-The application supports three languages:
+## Screenshots
 
-* Persian
-* English
-* Turkish
+These are captures of a local build of this public repository. They do not imply
+that the live production site is identical. See the
+[preview notes](docs/project-overview.md#screenshot-provenance).
 
-The backend is maintained in a separate private repository and is not included in this project.
+| Persian desktop | English mobile |
+| --- | --- |
+| ![Persian home page in the public static build](docs/images/persian-desktop.jpg) | ![English home page at a mobile viewport](docs/images/english-mobile.jpg) |
 
----
+## Quick start
 
-## ✨ Features
-
-* Responsive design for desktop, tablet, and mobile devices
-* Three-language interface with dedicated language routes
-* Persian RTL and English/Turkish LTR layouts
-* Reusable React components
-* Product listing and product detail pages
-* Laboratory equipment pages
-* Company overview and team-member sections
-* Responsive navigation drawer
-* Contact page and contact form
-* Structured multilingual content
-* Production deployment on a custom domain
-* Frontend integration with a separately maintained backend
-
----
-
-## 🛠️ Tech Stack
-
-* **Framework:** Next.js
-* **UI Library:** React
-* **Language:** JavaScript
-* **Styling:** Tailwind CSS and CSS
-* **Routing:** Next.js App Router
-* **Build Tooling:** PostCSS
-* **Deployment:** Production server with custom domain
-
----
-
-## 🌐 Supported Languages
-
-| Language | Route | Layout |
-| -------- | ----- | ------ |
-| Persian  | `/fa` | RTL    |
-| English  | `/en` | LTR    |
-| Turkish  | `/tr` | LTR    |
-
-Language-specific content is separated from reusable interface components to simplify maintenance and future content updates.
-
----
-
-## 📄 Main Pages
-
-* Home
-* Products
-* Product details
-* Laboratory equipment
-* About the company
-* Team members
-* Contact information
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Install:
-
-* Node.js 22.9+ (a maintained LTS release is recommended)
-* npm
-
-The public repository includes `content/static-data.json`, a public content
-snapshot used by both server and client components. You can browse and build
-the site without access to the private backend. The contact form still needs
-a configured backend API to submit messages.
-
-### Clone the Repository
+Use Node.js **22.9+** and npm; the engine requirement is recorded in
+[`package.json`](package.json).
 
 ```bash
 git clone https://github.com/sarahghazavi/Simorgh-Website-Summer-Fall-1404.git
 cd Simorgh-Website-Summer-Fall-1404
-```
-
-### Install Dependencies
-
-```bash
 npm ci
-```
-
-### Run the Development Server
-
-```bash
 npm run dev
 ```
 
-Open the application at:
+| Language | Local route | Direction |
+| --- | --- | --- |
+| Persian | `http://localhost:3000/fa/` | RTL |
+| English | `http://localhost:3000/en/` | LTR |
+| Turkish | `http://localhost:3000/tr/` | LTR |
 
-```text
-http://localhost:3000
-```
-
----
-
-## 📦 Production Build
-
-Create an optimized production build:
-
-```bash
-npm run build
-```
-
-Run the production server:
-
-```bash
-npm start
-```
-
-This project uses Next.js static export (`output: "export"`). `npm run build`
-generates the deployable `out/` directory. `npm start` serves that directory
-at `http://127.0.0.1:3000` for local preview; it does not run a Next.js server.
-Rebuild after changing source code, environment variables, or snapshot data.
-For deployment, publish the contents of `out/` to a static host such as Nginx
-or Apache, preserving its directory structure.
-
-### Refreshing content from the backend (optional)
-
-Normal `dev` and `build` commands validate the committed snapshot without
-fetching from the API or overwriting its contents. To refresh it deliberately:
-
-```bash
-cp .env.example .env.local
-# Set API_URL or NEXT_PUBLIC_API_URL in .env.local to the intended API origin.
-npm run data:refresh
-npm run build
-```
-
-`API_URL` is used by the refresh script; `NEXT_PUBLIC_API_URL` is also visible
-to the browser and is used by the contact form. Do not put credentials in the
-public variable. The refresh is all-or-nothing: a failed request exits with an
-error and preserves the previous snapshot. Review the snapshot diff before
-committing updated public content.
-
-### Regression tests
+## Build, preview and test
 
 ```bash
 npm test
+npm run build
+npm start
 ```
 
-The tests use a local mock API to verify that ordinary builds preserve the
-snapshot and that unsuccessful refreshes cannot replace it with empty data.
+The build uses Next.js static export and writes `out/`. `npm start` serves that
+directory at `http://127.0.0.1:3000`; rebuild before previewing source or
+environment changes. For static deployment, publish the contents of `out/` while
+preserving the directory structure.
 
----
+The six existing regression tests cover snapshot preparation and optional API
+refresh behavior. They do not measure visual quality, accessibility or live
+contact delivery. The [development guide](docs/development.md) preserves the
+full setup, environment, content-refresh and deployment instructions.
 
-## 🔌 Backend
+## Repository map
 
-This repository contains only the public frontend source code.
+| Path | Purpose |
+| --- | --- |
+| [`app/`](app/) | App Router pages and language routes |
+| [`components/`](components/) | Shared interface components |
+| [`content/`](content/) | Committed public content snapshot and supporting data |
+| [`lib/`](lib/) | Routing and client helpers |
+| [`public/`](public/) | Public images and browser-readable snapshot |
+| [`scripts/`](scripts/) | Snapshot preparation and explicit refresh |
+| [`tests/`](tests/) | Snapshot regression tests |
 
-The following items are maintained separately and are intentionally excluded:
-
-* Backend source code
-* Database configuration
-* API credentials
-* Secret environment-variable values
-* Deployment secrets
-* Private organizational data
-
----
-
-## 🎯 Project Highlights
-
-* Built for a real company and deployed to production
-* Supports Persian, English, and Turkish
-* Handles both RTL and LTR layouts
-* Uses modular and reusable frontend components
-* Includes structured product, equipment, company, and contact pages
-* Separates the public frontend from the private backend
-
----
-
-## 👩‍💻 Author
-
-**Sara Ghazavi**
+Application source is JavaScript/JSX. TypeScript and type declarations are
+present in development dependencies; the application has not been converted
+to TypeScript.
